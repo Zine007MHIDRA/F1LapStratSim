@@ -56,7 +56,7 @@ export default function Header({
   const liveWeekend = useMemo(() => resolveLiveOrUpcomingWeekend(), []);
 
   return (
-    <header className="sticky top-0 z-50 h-12 w-full bg-[#0D0F13] border-b border-[#1E222B] px-3 flex items-center justify-between select-none font-mono">
+    <header className="sticky top-0 z-50 h-12 w-full bg-[#0D0F13] border-b border-[#1E222B] px-3 flex items-center justify-between select-none font-sans">
       {/* Left: Brand & Circuit Selector */}
       <div className="flex items-center gap-3">
         {/* BOX BOX wordmark with pulsing red status dot */}
@@ -66,7 +66,7 @@ export default function Header({
           className="flex items-center gap-2 cursor-pointer hover:opacity-90 transition-opacity focus:outline-none"
           title="Replay F1 Intro & Team Radio"
         >
-          <span className="font-display font-black text-sm tracking-wider text-white">
+          <span className="font-display font-extrabold text-base tracking-wider text-white leading-none">
             BOX BOX
           </span>
           <span
@@ -83,7 +83,7 @@ export default function Header({
             aria-label="Select Grand Prix Circuit"
             value={currentCircuit.id}
             onChange={(e) => onSelectCircuit(e.target.value)}
-            className="bg-[#14171E] text-white border border-[#1E222B] hover:border-[#2D3340] rounded-[2px] pl-2.5 pr-7 py-1 text-xs font-mono font-bold focus:outline-none focus:border-[#00E5FF] cursor-pointer transition-colors appearance-none"
+            className="bg-[#14171E] text-white border border-[#1E222B] hover:border-[#2D3340] rounded-[2px] pl-2.5 pr-7 py-1 text-xs font-sans font-semibold focus:outline-none focus:border-[#00E5FF] cursor-pointer transition-colors appearance-none"
           >
             {CIRCUITS_LIST.map((c, idx) => {
               const code = COUNTRY_CODES[c.id] || 'F1';
@@ -114,7 +114,7 @@ export default function Header({
               key={tab.id}
               type="button"
               onClick={() => onSelectTab(tab.id as any)}
-              className={`flex items-center gap-1.5 py-1 px-3 rounded-[2px] text-xs font-mono font-bold tracking-wider transition-colors whitespace-nowrap cursor-pointer border ${
+              className={`flex items-center gap-1.5 py-1 px-3 rounded-[2px] text-xs font-sans font-semibold tracking-wide transition-colors whitespace-nowrap cursor-pointer border ${
                 isActive
                   ? era === '2026'
                     ? 'bg-[#14171E] text-[#00E5FF] border-[#00E5FF]'
@@ -132,7 +132,7 @@ export default function Header({
       {/* Right: Single-Line Regulation Toggle & Quick Readout */}
       <div className="flex items-center gap-3">
         {/* Single-Line Regulation Toggle */}
-        <div className="flex items-center bg-[#14171E] border border-[#1E222B] rounded-[2px] p-0.5 whitespace-nowrap text-xs font-mono font-bold">
+        <div className="flex items-center bg-[#14171E] border border-[#1E222B] rounded-[2px] p-0.5 whitespace-nowrap text-[11px] font-sans font-bold tracking-wide">
           <button
             type="button"
             onClick={() => onSelectEra('2025')}
@@ -158,14 +158,14 @@ export default function Header({
         </div>
 
         {/* Compact T_TRK and ALT Engineering Readouts */}
-        <div className="hidden lg:flex items-center gap-2.5 text-[11px] font-mono text-[#64748B] border-l border-[#1E222B] pl-3">
+        <div className="hidden lg:flex items-center gap-2.5 text-[11px] font-sans text-[#64748B] border-l border-[#1E222B] pl-3">
           <div>
-            <span>T_TRK </span>
-            <span className="text-white font-bold tabular">{currentCircuit.trackTempC}°C</span>
+            <span className="font-medium">T_TRK </span>
+            <span className="text-white font-mono font-semibold tabular">{currentCircuit.trackTempC}°C</span>
           </div>
           <div>
-            <span>ALT </span>
-            <span className="text-white font-bold tabular">{currentCircuit.altitudeM}m</span>
+            <span className="font-medium">ALT </span>
+            <span className="text-white font-mono font-semibold tabular">{currentCircuit.altitudeM}m</span>
           </div>
         </div>
       </div>

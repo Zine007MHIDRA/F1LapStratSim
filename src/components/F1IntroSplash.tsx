@@ -86,7 +86,7 @@ export default function F1IntroSplash({ onDismiss, autoDismissMs }: F1IntroSplas
       {/* Top action row */}
       <div className="relative z-20 flex items-center justify-between p-6" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center gap-2">
-          <span className="font-display font-black text-base sm:text-lg tracking-wider text-white">
+          <span className="font-display font-extrabold text-lg sm:text-xl tracking-wider text-white">
             BOX BOX
           </span>
           <span className="w-2.5 h-2.5 rounded-full bg-[#FF2800] shadow-[0_0_12px_#FF2800] animate-pulse inline-block" />
@@ -110,18 +110,18 @@ export default function F1IntroSplash({ onDismiss, autoDismissMs }: F1IntroSplas
           </div>
 
           {/* Radio Status Chip */}
-          <div className="mt-8 flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1A2336]/80 border border-[#00E676]/40 text-[#00E676] text-xs font-mono font-bold animate-pulse">
+          <div className="mt-8 flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1A2336]/80 border border-[#00E676]/40 text-[#00E676] text-xs font-mono font-semibold animate-pulse">
             <Radio className="w-3.5 h-3.5" />
             <span>F1 PIT-WALL TEAM RADIO ACTIVE</span>
           </div>
 
           {/* Subtitles & Branding */}
-          <div className="mt-4 text-center space-y-1.5 font-mono">
-            <div className="text-xs sm:text-sm font-bold tracking-[0.3em] uppercase text-white/90">
+          <div className="mt-4 text-center space-y-1.5">
+            <div className="font-display text-base sm:text-lg font-bold tracking-[0.22em] uppercase text-white/95">
               BOX BOX // PIT-WALL SIMULATOR
             </div>
-            <div className="text-[11px] sm:text-xs text-[#64748B] tracking-[0.2em] uppercase">
-              MISSION CONTROL • REAL-TIME TELEMETRY ENGINE
+            <div className="font-sans text-xs text-[#94A3B8] tracking-[0.12em] uppercase font-medium">
+              Mission Control • Real-Time Telemetry Engine
             </div>
           </div>
 
@@ -132,7 +132,7 @@ export default function F1IntroSplash({ onDismiss, autoDismissMs }: F1IntroSplas
                 e.stopPropagation();
                 handleLaunch();
               }}
-              className="px-8 py-3.5 rounded-xl bg-[#FF2800] hover:bg-[#d62200] text-white font-mono text-xs font-bold tracking-widest uppercase transition-all shadow-2xl shadow-[#FF2800]/40 flex items-center gap-3 transform hover:scale-105 cursor-pointer ring-1 ring-white/20"
+              className="px-8 py-3.5 rounded-xl bg-[#FF2800] hover:bg-[#d62200] text-white font-display text-sm font-bold tracking-[0.14em] uppercase transition-all shadow-2xl shadow-[#FF2800]/40 flex items-center gap-3 transform hover:scale-105 cursor-pointer ring-1 ring-white/20"
             >
               <Zap className="w-4 h-4 fill-current" />
               ENTER PIT-WALL
@@ -140,8 +140,8 @@ export default function F1IntroSplash({ onDismiss, autoDismissMs }: F1IntroSplas
             </button>
           </div>
 
-          <span className="text-[10px] font-mono text-[#64748B] mt-4 tracking-wider">
-            PRESS ENTER OR CLICK ANYWHERE TO LAUNCH
+          <span className="text-[11px] font-sans text-[#64748B] mt-4 tracking-wider">
+            Press Enter or click anywhere to launch
           </span>
         </div>
       </div>
@@ -149,9 +149,9 @@ export default function F1IntroSplash({ onDismiss, autoDismissMs }: F1IntroSplas
       {/* Speed Warp Flash Overlay */}
       {isWarping && (
         <div className="fixed inset-0 z-[100] bg-[#06080C] pointer-events-none flex items-center justify-center animate-fade-in">
-          <div className="text-center font-mono space-y-2">
+          <div className="text-center font-sans space-y-2">
             <div className="w-10 h-10 border-2 border-[#E10600] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
-            <span className="text-xs tracking-widest text-[#E10600] uppercase font-bold">
+            <span className="font-display text-sm tracking-[0.2em] text-[#E10600] uppercase font-bold">
               ENGAGING PIT-WALL TELEMETRY...
             </span>
           </div>

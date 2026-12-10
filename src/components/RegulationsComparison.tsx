@@ -50,14 +50,14 @@ export default function RegulationsComparison() {
   ];
 
   return (
-    <div className="space-y-2 w-full font-mono select-none">
+    <div className="space-y-2 w-full font-sans select-none">
       {/* Header */}
       <div className="bg-[#0D0F13] border border-[#1E222B] rounded-[2px] p-3">
-        <h2 className="text-xs font-bold text-white flex items-center gap-2 tracking-wider uppercase">
-          <span className="w-1.5 h-3 bg-[#00E5FF] rounded-[1px]" />
+        <h2 className="font-display text-base font-bold text-white flex items-center gap-2 tracking-wide uppercase">
+          <span className="w-1.5 h-3.5 bg-[#00E5FF] rounded-[1px]" />
           FIA TECHNICAL REGULATIONS — 2025 vs 2026
         </h2>
-        <p className="text-[11px] text-[#64748B] mt-0.5">
+        <p className="text-xs text-[#94A3B8] mt-0.5">
           Detailed vehicle dynamics comparison between current ground-effect aerodynamics and the upcoming 2026 50/50 powertrain shift.
         </p>
       </div>
@@ -156,8 +156,8 @@ export default function RegulationsComparison() {
                       <Icon className="w-3.5 h-3.5 text-[#00E5FF]" strokeWidth={1.5} />
                       {row.feature}
                     </td>
-                    <td className="py-2 px-2.5 text-[#FF2A54] font-semibold">{row.reg2025}</td>
-                    <td className="py-2 px-2.5 text-[#00E5FF] font-semibold">{row.reg2026}</td>
+                    <td className="py-2 px-2.5 text-[#FF2A54] font-mono font-semibold text-[11px]">{row.reg2025}</td>
+                    <td className="py-2 px-2.5 text-[#00E5FF] font-mono font-semibold text-[11px]">{row.reg2026}</td>
                     <td className="py-2 px-2.5 text-[#94A3B8]">{row.delta}</td>
                   </tr>
                 );

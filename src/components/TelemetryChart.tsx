@@ -140,14 +140,14 @@ export default function TelemetryChart({
   }, [maxDist]);
 
   return (
-    <div className="bg-[#0D0F13] border border-[#1E222B] rounded-[2px] flex flex-col overflow-hidden select-none font-mono">
+    <div className="bg-[#0D0F13] border border-[#1E222B] rounded-[2px] flex flex-col overflow-hidden select-none font-sans">
       {/* 1. Command Header Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 border-b border-[#1E222B] bg-[#0A0C10]">
         <div className="flex items-center gap-3">
           <span className="text-xs font-bold tracking-wider text-white uppercase">
             LIVE CHANNELS — 100Hz
           </span>
-          <div className="flex items-center gap-3 text-[11px]">
+          <div className="flex items-center gap-3 text-[11px] font-mono">
             <div className="flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-[1px] bg-[#00E5FF] inline-block" />
               <span className="text-[#00E5FF] font-bold tabular">
@@ -200,37 +200,37 @@ export default function TelemetryChart({
       {/* 2. Cursor Scrubber Telemetry Metrics Strip */}
       <div className="px-3 py-1.5 bg-[#0D0F13] border-b border-[#1E222B] grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-2 text-xs items-center">
         <div>
-          <span className="text-[#64748B] block text-[9px] uppercase">DISTANCE</span>
-          <span className="text-white font-bold tabular">{activeMetrics.distance.toLocaleString()}m</span>
+          <span className="text-[#64748B] block text-[9px] font-semibold uppercase">DISTANCE</span>
+          <span className="text-white font-mono font-bold tabular">{activeMetrics.distance.toLocaleString()}m</span>
         </div>
         <div>
-          <span className="text-[#64748B] block text-[9px] uppercase">THROTTLE</span>
-          <span className="text-[#00E676] font-bold tabular">{activeMetrics.throttle}%</span>
+          <span className="text-[#64748B] block text-[9px] font-semibold uppercase">THROTTLE</span>
+          <span className="text-[#00E676] font-mono font-bold tabular">{activeMetrics.throttle}%</span>
         </div>
         <div>
-          <span className="text-[#64748B] block text-[9px] uppercase">BRAKE</span>
-          <span className="text-[#FF2A54] font-bold tabular">{activeMetrics.brake}%</span>
+          <span className="text-[#64748B] block text-[9px] font-semibold uppercase">BRAKE</span>
+          <span className="text-[#FF2A54] font-mono font-bold tabular">{activeMetrics.brake}%</span>
         </div>
         <div>
-          <span className="text-[#64748B] block text-[9px] uppercase">GEAR</span>
-          <span className="text-white font-bold tabular">G{activeMetrics.gear}</span>
+          <span className="text-[#64748B] block text-[9px] font-semibold uppercase">GEAR</span>
+          <span className="text-white font-mono font-bold tabular">G{activeMetrics.gear}</span>
         </div>
         <div>
-          <span className="text-[#64748B] block text-[9px] uppercase">LAT G</span>
-          <span className="text-[#FFB300] font-bold tabular">{activeMetrics.gLat}G</span>
+          <span className="text-[#64748B] block text-[9px] font-semibold uppercase">LAT G</span>
+          <span className="text-[#FFB300] font-mono font-bold tabular">{activeMetrics.gLat}G</span>
         </div>
         <div>
-          <span className="text-[#64748B] block text-[9px] uppercase">LONG G</span>
-          <span className="text-[#00E5FF] font-bold tabular">{activeMetrics.gLong}G</span>
+          <span className="text-[#64748B] block text-[9px] font-semibold uppercase">LONG G</span>
+          <span className="text-[#00E5FF] font-mono font-bold tabular">{activeMetrics.gLong}G</span>
         </div>
         <div>
-          <span className="text-[#64748B] block text-[9px] uppercase">ERS SOC</span>
-          <span className="text-[#B829EA] font-bold tabular">{activeMetrics.socMJ} MJ</span>
+          <span className="text-[#64748B] block text-[9px] font-semibold uppercase">ERS SOC</span>
+          <span className="text-[#B829EA] font-mono font-bold tabular">{activeMetrics.socMJ} MJ</span>
         </div>
         <div>
-          <span className="text-[#64748B] block text-[9px] uppercase">AERO MODE</span>
+          <span className="text-[#64748B] block text-[9px] font-semibold uppercase">AERO MODE</span>
           <span
-            className={`text-[10px] font-bold px-1.5 py-0.2 rounded-[1px] ${
+            className={`text-[10px] font-mono font-bold px-1.5 py-0.2 rounded-[1px] ${
               activeMetrics.isXMode
                 ? 'bg-[#00E5FF]/20 text-[#00E5FF] border border-[#00E5FF]/40'
                 : 'bg-[#1E2433] text-[#94A3B8] border border-[#2A354A]'
@@ -296,7 +296,7 @@ export default function TelemetryChart({
                   y="12"
                   fill="#475569"
                   fontSize="8"
-                  fontFamily="monospace"
+                  fontFamily="var(--font-ibm-plex-mono), monospace"
                 >
                   {vl.label}
                 </text>
@@ -337,18 +337,18 @@ export default function TelemetryChart({
               <line x1="0" y1={speedH} x2={svgWidth} y2={speedH} stroke="#1E222B" strokeWidth="1" />
 
               {/* Pinned Y-Axis Unit Scale Labels */}
-              <text x="6" y="16" fill="#00E5FF" fontSize="9" fontFamily="monospace" fontWeight="bold">
+              <text x="6" y="16" fill="#00E5FF" fontSize="9" fontFamily="var(--font-ibm-plex-mono), monospace" fontWeight="bold">
                 SPEED (km/h)
               </text>
-              <text x="6" y={scaleSpeedY(350) + 3} fill="#64748B" fontSize="8" fontFamily="monospace">
+              <text x="6" y={scaleSpeedY(350) + 3} fill="#64748B" fontSize="8" fontFamily="var(--font-ibm-plex-mono), monospace">
                 350
               </text>
               <line x1="0" y1={scaleSpeedY(350)} x2={svgWidth} y2={scaleSpeedY(350)} stroke="rgba(255,255,255,0.04)" strokeWidth="1" strokeDasharray="2 4" />
-              <text x="6" y={scaleSpeedY(200) + 3} fill="#64748B" fontSize="8" fontFamily="monospace">
+              <text x="6" y={scaleSpeedY(200) + 3} fill="#64748B" fontSize="8" fontFamily="var(--font-ibm-plex-mono), monospace">
                 200
               </text>
               <line x1="0" y1={scaleSpeedY(200)} x2={svgWidth} y2={scaleSpeedY(200)} stroke="rgba(255,255,255,0.04)" strokeWidth="1" strokeDasharray="2 4" />
-              <text x="6" y={scaleSpeedY(80) + 3} fill="#64748B" fontSize="8" fontFamily="monospace">
+              <text x="6" y={scaleSpeedY(80) + 3} fill="#64748B" fontSize="8" fontFamily="var(--font-ibm-plex-mono), monospace">
                 80
               </text>
               <line x1="0" y1={scaleSpeedY(80)} x2={svgWidth} y2={scaleSpeedY(80)} stroke="rgba(255,255,255,0.04)" strokeWidth="1" strokeDasharray="2 4" />
@@ -380,13 +380,13 @@ export default function TelemetryChart({
           {(activeChannel === 'all' || activeChannel === 'pedals') && (
             <g id="channel-pedals" transform={`translate(0, ${activeChannel === 'all' ? speedH + 20 : 0})`}>
               <line x1="0" y1={pedalsH} x2={svgWidth} y2={pedalsH} stroke="#1E222B" strokeWidth="1" />
-              <text x="6" y="14" fill="#00E676" fontSize="9" fontFamily="monospace" fontWeight="bold">
+              <text x="6" y="14" fill="#00E676" fontSize="9" fontFamily="var(--font-ibm-plex-mono), monospace" fontWeight="bold">
                 PEDALS (%)
               </text>
-              <text x="6" y="28" fill="#64748B" fontSize="8" fontFamily="monospace">
+              <text x="6" y="28" fill="#64748B" fontSize="8" fontFamily="var(--font-ibm-plex-mono), monospace">
                 100%
               </text>
-              <text x="6" y={pedalsH - 4} fill="#64748B" fontSize="8" fontFamily="monospace">
+              <text x="6" y={pedalsH - 4} fill="#64748B" fontSize="8" fontFamily="var(--font-ibm-plex-mono), monospace">
                 0%
               </text>
 
@@ -404,16 +404,16 @@ export default function TelemetryChart({
             <g id="channel-gforce" transform={`translate(0, ${activeChannel === 'all' ? speedH + pedalsH + 40 : 0})`}>
               <line x1="0" y1={gforceH} x2={svgWidth} y2={gforceH} stroke="#1E222B" strokeWidth="1" />
               <line x1="0" y1={gforceH / 2} x2={svgWidth} y2={gforceH / 2} stroke="rgba(255,255,255,0.06)" strokeWidth="1" />
-              <text x="6" y="14" fill="#FFB300" fontSize="9" fontFamily="monospace" fontWeight="bold">
+              <text x="6" y="14" fill="#FFB300" fontSize="9" fontFamily="var(--font-ibm-plex-mono), monospace" fontWeight="bold">
                 G-FORCE (G)
               </text>
-              <text x="6" y="26" fill="#64748B" fontSize="8" fontFamily="monospace">
+              <text x="6" y="26" fill="#64748B" fontSize="8" fontFamily="var(--font-ibm-plex-mono), monospace">
                 +4G
               </text>
-              <text x="6" y={gforceH / 2 - 2} fill="#64748B" fontSize="8" fontFamily="monospace">
+              <text x="6" y={gforceH / 2 - 2} fill="#64748B" fontSize="8" fontFamily="var(--font-ibm-plex-mono), monospace">
                 0G
               </text>
-              <text x="6" y={gforceH - 4} fill="#64748B" fontSize="8" fontFamily="monospace">
+              <text x="6" y={gforceH - 4} fill="#64748B" fontSize="8" fontFamily="var(--font-ibm-plex-mono), monospace">
                 -4G
               </text>
 
@@ -440,13 +440,13 @@ export default function TelemetryChart({
           {(activeChannel === 'all' || activeChannel === 'ers') && (
             <g id="channel-ers" transform={`translate(0, ${activeChannel === 'all' ? speedH + pedalsH + gforceH + 60 : 0})`}>
               <line x1="0" y1={ersH} x2={svgWidth} y2={ersH} stroke="#1E222B" strokeWidth="1" />
-              <text x="6" y="14" fill="#B829EA" fontSize="9" fontFamily="monospace" fontWeight="bold">
+              <text x="6" y="14" fill="#B829EA" fontSize="9" fontFamily="var(--font-ibm-plex-mono), monospace" fontWeight="bold">
                 ERS ENERGY (MJ)
               </text>
-              <text x="6" y="26" fill="#64748B" fontSize="8" fontFamily="monospace">
+              <text x="6" y="26" fill="#64748B" fontSize="8" fontFamily="var(--font-ibm-plex-mono), monospace">
                 5.4 MJ
               </text>
-              <text x="6" y={ersH - 4} fill="#64748B" fontSize="8" fontFamily="monospace">
+              <text x="6" y={ersH - 4} fill="#64748B" fontSize="8" fontFamily="var(--font-ibm-plex-mono), monospace">
                 0 MJ
               </text>
 

@@ -577,7 +577,7 @@ export default function TrackMap({
   );
 
   return (
-    <div className={`bg-[#0D0F13] border border-[#1E222B] rounded-[2px] flex flex-col overflow-hidden select-none font-mono ${className}`}>
+    <div className={`bg-[#0D0F13] border border-[#1E222B] rounded-[2px] flex flex-col overflow-hidden select-none font-sans ${className}`}>
       {/* 1. Engineering Command Header Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 border-b border-[#1E222B] bg-[#0A0C10]">
         <div className="flex items-center gap-2.5">
@@ -585,7 +585,7 @@ export default function TrackMap({
           <span className="text-xs font-bold tracking-wider text-white uppercase">
             TRACK MAP — {circuit.name.toUpperCase()} GP
           </span>
-          <span className="text-[10px] px-1.5 py-0.2 rounded-[1px] bg-[#14171E] text-[#94A3B8] border border-[#1E222B] tabular">
+          <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-[1px] bg-[#14171E] text-[#94A3B8] border border-[#1E222B] tabular">
             {Math.round(activeDistanceM).toLocaleString()}m / {Math.round(lapLength).toLocaleString()}m
           </span>
         </div>
@@ -655,7 +655,7 @@ export default function TrackMap({
                   <span className={`text-[8px] font-mono opacity-60 ${isPole ? 'text-[#FF2A54] font-black opacity-100' : ''}`}>
                     P{p.position}
                   </span>
-                  <span>{d.code}</span>
+                  <span className="font-display font-bold text-xs tracking-wider leading-none">{d.code}</span>
                 </button>
               );
             })}
@@ -697,17 +697,17 @@ export default function TrackMap({
 
           <div className="flex items-center gap-2.5 text-[11px]">
             <span>
-              <strong className="text-white font-bold tabular">{sessionStats.lapTimeStr}</strong>{' '}
-              <span className={sessionStats.deltaToPole <= 0 ? 'text-[#00E676]' : 'text-[#FFB300]'}>
+              <strong className="font-display text-sm text-white font-bold tabular tracking-wide">{sessionStats.lapTimeStr}</strong>{' '}
+              <span className={`font-mono ${sessionStats.deltaToPole <= 0 ? 'text-[#00E676]' : 'text-[#FFB300]'}`}>
                 ({sessionStats.deltaToPole <= 0 ? 'POLE' : `+${sessionStats.deltaToPole.toFixed(3)}s`})
               </span>
             </span>
             <span className="text-[#1E222B]">|</span>
             <span>
-              SPEED TRAP: <strong className="text-[#00E5FF] tabular">{sessionStats.topSpeedKmh}</strong> km/h
+              SPEED TRAP: <strong className="font-mono text-[#00E5FF] tabular">{sessionStats.topSpeedKmh}</strong> km/h
             </span>
             <span className="text-[#1E222B]">|</span>
-            <span className="text-[#64748B]">
+            <span className="text-[#64748B] font-mono text-[10px]">
               {sessionStats.compound.toUpperCase()} • {sessionStats.fuelKg}kg
             </span>
           </div>
@@ -920,7 +920,7 @@ export default function TrackMap({
                   fill="#00E5FF"
                   fontSize="7"
                   fontWeight="bold"
-                  fontFamily="monospace"
+                  fontFamily="var(--font-ibm-plex-mono), monospace"
                 >
                   ST {speedTrapCoord.speed}
                 </text>
@@ -939,7 +939,7 @@ export default function TrackMap({
                   fill="#94A3B8"
                   fontSize="7"
                   fontWeight="bold"
-                  fontFamily="monospace"
+                  fontFamily="var(--font-ibm-plex-mono), monospace"
                 >
                   T{c.number}
                 </text>
@@ -974,7 +974,7 @@ export default function TrackMap({
                   fill="#FFFFFF"
                   fontSize="7"
                   fontWeight="bold"
-                  fontFamily="monospace"
+                  fontFamily="var(--font-ibm-plex-mono), monospace"
                 >
                   GHOST
                 </text>
@@ -1010,7 +1010,7 @@ export default function TrackMap({
                   fill="#00E5FF"
                   fontSize="7.5"
                   fontWeight="900"
-                  fontFamily="monospace"
+                  fontFamily="var(--font-ibm-plex-mono), monospace"
                 >
                   SIM
                 </text>
@@ -1024,16 +1024,16 @@ export default function TrackMap({
       <div className="px-3 py-1.5 bg-[#0A0C10] border-t border-b border-[#1E222B] flex flex-wrap items-center justify-between gap-3 text-xs">
         <div className="flex items-center gap-3">
           <div className="flex items-baseline gap-1">
-            <span className="text-[10px] text-[#64748B]">SPD</span>
-            <span className="text-white font-bold text-sm tabular leading-none">
+            <span className="text-[10px] font-semibold text-[#64748B]">SPD</span>
+            <span className="text-white font-mono font-bold text-sm tabular leading-none">
               {currentMetrics.speed}
             </span>
-            <span className="text-[10px] text-[#64748B]">km/h</span>
+            <span className="text-[10px] font-mono text-[#64748B]">km/h</span>
           </div>
 
           <div className="border-l border-[#1E222B] pl-2.5 flex items-baseline gap-1">
-            <span className="text-[10px] text-[#64748B]">GEAR</span>
-            <span className="text-[#00E5FF] font-bold text-sm leading-none">
+            <span className="text-[10px] font-semibold text-[#64748B]">GEAR</span>
+            <span className="text-[#00E5FF] font-mono font-bold text-sm leading-none">
               G{currentMetrics.gear}
             </span>
           </div>
@@ -1065,7 +1065,7 @@ export default function TrackMap({
           <div className="flex items-center gap-1.5 text-xs">
             <span className="text-[10px] text-[#64748B]">DELTA GHOST:</span>
             <span
-              className={`font-bold text-[11px] px-1.5 py-0.2 rounded-[1px] tabular ${
+              className={`font-mono font-bold text-[11px] px-1.5 py-0.2 rounded-[1px] tabular ${
                 ghostDeltaS <= 0
                   ? 'text-[#00E676] bg-[#00E676]/15 border border-[#00E676]/40'
                   : 'text-[#FF2A54] bg-[#FF2A54]/15 border border-[#FF2A54]/40'
@@ -1080,7 +1080,7 @@ export default function TrackMap({
 
       {/* 5. Playback Controls & Scrubber */}
       <div className="px-3 py-2 bg-[#0D0F13] flex flex-col gap-1.5">
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 font-mono">
           <span className="text-[10px] text-[#64748B] w-12 tabular">
             {Math.round(activeDistanceM).toLocaleString()}m
           </span>

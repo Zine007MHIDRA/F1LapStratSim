@@ -1,16 +1,25 @@
 import type { Metadata, Viewport } from 'next';
-import { Space_Grotesk, JetBrains_Mono } from 'next/font/google';
+import { IBM_Plex_Sans, Barlow_Condensed, IBM_Plex_Mono } from 'next/font/google';
 import './globals.css';
 
-const spaceGrotesk = Space_Grotesk({
+const ibmPlexSans = IBM_Plex_Sans({
   subsets: ['latin'],
-  variable: '--font-space-grotesk',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-ibm-plex-sans',
   display: 'swap',
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const barlowCondensed = Barlow_Condensed({
   subsets: ['latin'],
-  variable: '--font-jetbrains-mono',
+  weight: ['600', '700', '800'],
+  variable: '--font-barlow-condensed',
+  display: 'swap',
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-ibm-plex-mono',
   display: 'swap',
 });
 
@@ -34,8 +43,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`dark ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}>
-      <body className="min-h-screen bg-[#050507] text-[#F8FAFC] antialiased selection:bg-[#FF2800]/30 selection:text-white font-mono">
+    <html lang="en" className={`dark ${ibmPlexSans.variable} ${barlowCondensed.variable} ${ibmPlexMono.variable}`}>
+      <body className="min-h-screen bg-[#050507] text-[#F8FAFC] antialiased selection:bg-[#FF2800]/30 selection:text-white font-sans">
         {children}
       </body>
     </html>

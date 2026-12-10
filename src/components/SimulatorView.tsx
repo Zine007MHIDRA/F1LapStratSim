@@ -121,23 +121,23 @@ export default function SimulatorView({ circuit, era }: SimulatorViewProps) {
   }, [simulation]);
 
   return (
-    <div className="space-y-2 w-full font-mono select-none">
+    <div className="space-y-2 w-full font-sans select-none">
       {/* 1. Hero KPI Strip (Utilitarian Flat Dock with Hairline Dividers) */}
       <div className="bg-[#0D0F13] border border-[#1E222B] rounded-[2px] p-2.5 sm:px-4">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 lg:gap-5 items-center divide-y lg:divide-y-0 lg:divide-x divide-[#1E222B]">
           {/* A. Massive Simulated Lap Time & Delta */}
           <div className="col-span-2 sm:col-span-1 lg:col-span-1 pt-0">
-            <span className="text-[9px] font-bold tracking-widest uppercase text-[#64748B] block">
+            <span className="text-[10px] font-semibold tracking-wider uppercase text-[#64748B] block">
               SIMULATED LAP TIME
             </span>
             <div className="flex items-baseline gap-2 mt-0.5">
-              <span className="font-display font-black text-2xl sm:text-3xl text-white tabular tracking-tight">
+              <span className="font-display font-bold text-3xl sm:text-4xl text-white tabular tracking-normal leading-none">
                 {formatLapTime(simulation.lapTime)}
               </span>
             </div>
-            <div className="flex items-center gap-1.5 mt-0.5">
+            <div className="flex items-center gap-1.5 mt-1">
               <span
-                className={`text-[10px] font-bold px-1.5 py-0.2 rounded-[1px] tabular ${
+                className={`text-[10px] font-mono font-bold px-1.5 py-0.2 rounded-[1px] tabular ${
                   isFasterThanPole
                     ? 'bg-[#00E676]/20 text-[#00E676] border border-[#00E676]/40'
                     : 'bg-[#FF2A54]/20 text-[#FF2A54] border border-[#FF2A54]/40'
@@ -146,7 +146,7 @@ export default function SimulatorView({ circuit, era }: SimulatorViewProps) {
                 {isFasterThanPole ? '-' : '+'}
                 {Math.abs(poleDelta).toFixed(3)}s vs Pole
               </span>
-              <span className="text-[10px] text-[#64748B] tabular hidden sm:inline">
+              <span className="text-[10px] font-mono text-[#64748B] tabular hidden sm:inline">
                 {circuit.poleDriver} {formatLapTime(circuit.poleLapTime)}
               </span>
             </div>
@@ -154,16 +154,16 @@ export default function SimulatorView({ circuit, era }: SimulatorViewProps) {
 
           {/* B. Speed Trap V_Max */}
           <div className="pt-2 lg:pt-0 lg:pl-5">
-            <span className="text-[9px] font-bold tracking-widest uppercase text-[#64748B] block">
+            <span className="text-[10px] font-semibold tracking-wider uppercase text-[#64748B] block">
               SPEED TRAP V_MAX
             </span>
             <div className="flex items-baseline gap-1 mt-0.5">
-              <span className="font-display font-black text-xl sm:text-2xl text-white tabular">
+              <span className="font-display font-bold text-2xl sm:text-3xl text-white tabular leading-none">
                 {simulation.speedTrapKmh.toFixed(1)}
               </span>
-              <span className="text-xs text-[#64748B]">km/h</span>
+              <span className="text-xs font-mono text-[#64748B]">km/h</span>
             </div>
-            <span className="text-[10px] text-[#00E5FF] tabular mt-0.5 block">
+            <span className="text-[10px] font-mono text-[#00E5FF] tabular mt-1 block">
               Benchmark: {circuit.topSpeedKmh} km/h
             </span>
           </div>
@@ -171,14 +171,14 @@ export default function SimulatorView({ circuit, era }: SimulatorViewProps) {
           {/* C. Sector 1 (Amber) */}
           <div className="pt-2 lg:pt-0 lg:pl-5">
             <div className="flex items-center justify-between">
-              <span className="text-[9px] font-bold tracking-widest uppercase text-[#64748B]">
+              <span className="text-[10px] font-semibold tracking-wider uppercase text-[#64748B]">
                 SECTOR 1
               </span>
-              <span className="text-[9px] text-[#64748B] tabular">
+              <span className="text-[10px] font-mono text-[#64748B] tabular">
                 {(simulation.sectorBoundsM[0] / 1000).toFixed(2)}km
               </span>
             </div>
-            <div className="font-display font-bold text-xl text-[#FFB300] tabular mt-0.5">
+            <div className="font-display font-bold text-2xl text-[#FFB300] tabular mt-0.5 leading-none">
               {simulation.sectorTimes[0].toFixed(3)}s
             </div>
             <SectorSparkline speeds={sectorSpeeds.s1} color="#FFB300" />
@@ -187,14 +187,14 @@ export default function SimulatorView({ circuit, era }: SimulatorViewProps) {
           {/* D. Sector 2 (Cyan) */}
           <div className="pt-2 lg:pt-0 lg:pl-5">
             <div className="flex items-center justify-between">
-              <span className="text-[9px] font-bold tracking-widest uppercase text-[#64748B]">
+              <span className="text-[10px] font-semibold tracking-wider uppercase text-[#64748B]">
                 SECTOR 2
               </span>
-              <span className="text-[9px] text-[#64748B] tabular">
+              <span className="text-[10px] font-mono text-[#64748B] tabular">
                 {((simulation.sectorBoundsM[1] - simulation.sectorBoundsM[0]) / 1000).toFixed(2)}km
               </span>
             </div>
-            <div className="font-display font-bold text-xl text-[#00E5FF] tabular mt-0.5">
+            <div className="font-display font-bold text-2xl text-[#00E5FF] tabular mt-0.5 leading-none">
               {simulation.sectorTimes[1].toFixed(3)}s
             </div>
             <SectorSparkline speeds={sectorSpeeds.s2} color="#00E5FF" />
@@ -203,14 +203,14 @@ export default function SimulatorView({ circuit, era }: SimulatorViewProps) {
           {/* E. Sector 3 (Electric Violet) */}
           <div className="pt-2 lg:pt-0 lg:pl-5">
             <div className="flex items-center justify-between">
-              <span className="text-[9px] font-bold tracking-widest uppercase text-[#64748B]">
+              <span className="text-[10px] font-semibold tracking-wider uppercase text-[#64748B]">
                 SECTOR 3
               </span>
-              <span className="text-[9px] text-[#64748B] tabular">
+              <span className="text-[10px] font-mono text-[#64748B] tabular">
                 {((circuit.lapLengthM - simulation.sectorBoundsM[1]) / 1000).toFixed(2)}km
               </span>
             </div>
-            <div className="font-display font-bold text-xl text-[#B829EA] tabular mt-0.5">
+            <div className="font-display font-bold text-2xl text-[#B829EA] tabular mt-0.5 leading-none">
               {simulation.sectorTimes[2].toFixed(3)}s
             </div>
             <SectorSparkline speeds={sectorSpeeds.s3} color="#B829EA" />
@@ -251,7 +251,7 @@ export default function SimulatorView({ circuit, era }: SimulatorViewProps) {
                       type="button"
                       onClick={() => setCompound(t.id)}
                       title={`${t.name} Compound`}
-                      className={`relative flex items-center justify-center w-7 h-7 rounded-full font-mono font-black text-xs transition-all cursor-pointer ${
+                      className={`relative flex items-center justify-center w-7 h-7 rounded-full font-display font-bold text-sm transition-all cursor-pointer ${
                         isSel
                           ? 'scale-110 shadow-lg'
                           : 'opacity-70 hover:opacity-100 hover:scale-105'
@@ -323,7 +323,7 @@ export default function SimulatorView({ circuit, era }: SimulatorViewProps) {
                   onChange={(e) => setAeroOffset(parseInt(e.target.value))}
                   className="w-16 accent-[#00E5FF] cursor-pointer h-1 bg-[#0D0F13] rounded-[1px]"
                 />
-                <span className="w-8 text-white font-bold text-right tabular text-[10px]">
+                <span className="w-8 text-white font-mono font-bold text-right tabular text-[10px]">
                   {aeroOffset > 0 ? `+${aeroOffset}%` : `${aeroOffset}%`}
                 </span>
               </div>
@@ -357,20 +357,20 @@ export default function SimulatorView({ circuit, era }: SimulatorViewProps) {
             </div>
             <div className="grid grid-cols-3 gap-2">
               <div>
-                <span className="text-[#64748B] block text-[9px] uppercase font-bold">DEPLOYED</span>
-                <span className="text-white font-bold tabular">
+                <span className="text-[#64748B] block text-[9px] uppercase font-semibold">DEPLOYED</span>
+                <span className="text-white font-mono font-bold tabular">
                   {(simulation.ers.deployedJ / 1e6).toFixed(2)} MJ
                 </span>
               </div>
               <div>
-                <span className="text-[#64748B] block text-[9px] uppercase font-bold">HARVESTED</span>
-                <span className="text-[#00E676] font-bold tabular">
+                <span className="text-[#64748B] block text-[9px] uppercase font-semibold">HARVESTED</span>
+                <span className="text-[#00E676] font-mono font-bold tabular">
                   {(simulation.ers.harvestedJ / 1e6).toFixed(2)} MJ
                 </span>
               </div>
               <div>
-                <span className="text-[#64748B] block text-[9px] uppercase font-bold">CLIPPED DIST</span>
-                <span className="text-[#FFB300] font-bold tabular">
+                <span className="text-[#64748B] block text-[9px] uppercase font-semibold">CLIPPED DIST</span>
+                <span className="text-[#FFB300] font-mono font-bold tabular">
                   {simulation.ers.clipDistanceM.toFixed(0)} m
                 </span>
               </div>

@@ -51,7 +51,7 @@ export default function StrategyOptimizerView({ circuit }: StrategyOptimizerView
   };
 
   return (
-    <div className="space-y-2 w-full font-mono select-none">
+    <div className="space-y-2 w-full font-sans select-none">
       {/* Configuration Controls Bar */}
       <div className="bg-[#0D0F13] border border-[#1E222B] rounded-[2px] p-3">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
@@ -75,7 +75,7 @@ export default function StrategyOptimizerView({ circuit }: StrategyOptimizerView
                 max={80}
                 value={totalLaps}
                 onChange={(e) => setTotalLaps(Math.max(10, Math.min(80, parseInt(e.target.value) || 50)))}
-                className="w-10 bg-transparent text-white font-bold focus:outline-none tabular text-xs"
+                className="w-10 bg-transparent text-white font-mono font-bold focus:outline-none tabular text-xs"
               />
             </div>
 
@@ -89,9 +89,9 @@ export default function StrategyOptimizerView({ circuit }: StrategyOptimizerView
                 max={40}
                 value={pitLossS}
                 onChange={(e) => setPitLossS(parseFloat(e.target.value) || 23.0)}
-                className="w-12 bg-transparent text-white font-bold focus:outline-none tabular text-xs"
+                className="w-12 bg-transparent text-white font-mono font-bold focus:outline-none tabular text-xs"
               />
-              <span className="text-[#64748B]">s</span>
+              <span className="text-[#64748B] font-mono">s</span>
             </div>
 
             {/* Include 2-Stops Checkbox */}
@@ -113,11 +113,11 @@ export default function StrategyOptimizerView({ circuit }: StrategyOptimizerView
             <div className="flex items-center gap-1.5">
               <ShieldAlert className="w-3.5 h-3.5 text-[#FFB300]" strokeWidth={1.5} />
               <span className="text-[#64748B] text-[10px]">CIRCUIT SC PROBABILITY:</span>
-              <span className="text-white font-bold tabular">{Math.round(scInfo.scProb * 100)}%</span>
+              <span className="text-white font-mono font-bold tabular">{Math.round(scInfo.scProb * 100)}%</span>
             </div>
             <div className="flex items-center gap-1.5">
               <span className="text-[#64748B] text-[10px]">VSC PROBABILITY:</span>
-              <span className="text-[#00E5FF] font-bold tabular">{Math.round(scInfo.vscProb * 100)}%</span>
+              <span className="text-[#00E5FF] font-mono font-bold tabular">{Math.round(scInfo.vscProb * 100)}%</span>
             </div>
           </div>
 
@@ -161,7 +161,7 @@ export default function StrategyOptimizerView({ circuit }: StrategyOptimizerView
             <span className="text-[11px] font-bold tracking-wider text-[#94A3B8] uppercase">
               RANKED CANDIDATES ({strategies.length})
             </span>
-            <span className="text-[10px] text-[#64748B] tabular">
+            <span className="text-[10px] font-mono text-[#64748B] tabular">
               PIT LOSS: {scLap ? `${(pitLossS * 0.55).toFixed(1)}s (SC)` : `${pitLossS}s`}
             </span>
           </div>
@@ -192,21 +192,21 @@ export default function StrategyOptimizerView({ circuit }: StrategyOptimizerView
                       >
                         #{idx + 1} {isOptimal ? 'OPTIMAL' : ''}
                       </span>
-                      <span className="text-xs font-semibold text-white">
+                      <span className="font-display text-sm font-bold text-white tracking-wide">
                         {strat.stopCount}-STOP
                       </span>
                       {strat.pitStopLaps && strat.pitStopLaps.length > 0 && (
-                        <span className="text-[10px] text-[#FFB300] tabular">
+                        <span className="text-[10px] font-mono text-[#FFB300] tabular">
                           [BOX L{strat.pitStopLaps.join(', L')}]
                         </span>
                       )}
                     </div>
                     <div className="text-right">
-                      <span className="text-xs font-bold text-white block tabular">
+                      <span className="font-display text-base font-bold text-white block tabular leading-none">
                         {formatRaceTime(strat.totalTime)}
                       </span>
                       <span
-                        className={`text-[10px] tabular ${
+                        className={`text-[10px] font-mono tabular ${
                           isOptimal ? 'text-[#00E676]' : 'text-[#FFB300]'
                         }`}
                       >
@@ -247,7 +247,7 @@ export default function StrategyOptimizerView({ circuit }: StrategyOptimizerView
               <span className="text-[11px] font-bold tracking-wider text-[#94A3B8] uppercase block">
                 STRATEGY TIMELINE: #{selectedPlanIdx + 1}
               </span>
-              <span className="text-xs text-white font-medium tabular">
+              <span className="font-display text-lg text-white font-bold tabular">
                 Total Race Time: {activePlan ? formatRaceTime(activePlan.totalTime) : ''}
               </span>
             </div>

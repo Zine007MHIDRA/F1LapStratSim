@@ -118,14 +118,14 @@ export default function Home() {
       </main>
 
       {/* Engineering Footer Bar */}
-      <footer className="border-t border-[#1E222B] bg-[#0D0F13] h-8 px-3 text-xs text-[#64748B] flex items-center justify-between mono text-[10px] w-full">
+      <footer className="border-t border-[#1E222B] bg-[#0D0F13] h-8 px-3 text-[11px] font-sans text-[#64748B] flex items-center justify-between w-full">
         <div className="flex items-center gap-2">
           <span className="w-1.5 h-1.5 rounded-full bg-[#00E676] inline-block animate-pulse" />
-          <span className="text-[#94A3B8] font-bold">BOX BOX TELEMETRY ONLINE</span>
+          <span className="text-[#94A3B8] font-semibold tracking-wide">BOX BOX TELEMETRY ONLINE</span>
           <span className="text-[#3E485B]">|</span>
-          <span>100Hz CAN-BUS LINK</span>
+          <span className="font-mono text-[10px] tabular">100Hz CAN-BUS LINK</span>
         </div>
-        <div className="hidden sm:flex items-center gap-3 text-[#64748B]">
+        <div className="hidden sm:flex items-center gap-3 text-[#64748B] text-[11px]">
           <span>FastF1 Ingested Benchmarks</span>
           <span>•</span>
           <span>Pirelli Tyre Model</span>
