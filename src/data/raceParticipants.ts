@@ -43,7 +43,7 @@ export const GRID_2026: RaceParticipant[] = [
 // Race-by-Race Authentic Finished Grids (Full 20-car participating entry lists)
 export const RACE_PARTICIPANTS_MAP: Record<string, RaceParticipant[]> = {
   bahrain: [
-    { driverId: 'ver', position: 1, deltaToPole: 0.000, note: 'P1 • Red Bull Racing • 1:29.179 (Pole)' },
+    { driverId: 'ver', position: 1, deltaToPole: 0.000, note: 'P1 • Red Bull Racing • Pole, 2024 grid' },
     { driverId: 'lec', position: 2, deltaToPole: 0.228, note: 'P2 • Scuderia Ferrari • +0.228s' },
     { driverId: 'rus', position: 3, deltaToPole: 0.306, note: 'P3 • Mercedes-AMG • +0.306s' },
     { driverId: 'sai', position: 4, deltaToPole: 0.328, note: 'P4 • Scuderia Ferrari • +0.328s' },
@@ -66,7 +66,7 @@ export const RACE_PARTICIPANTS_MAP: Record<string, RaceParticipant[]> = {
   ],
 
   jeddah: [
-    { driverId: 'ver', position: 1, deltaToPole: 0.000, note: 'P1 • Red Bull Racing • 1:27.472 (Pole)' },
+    { driverId: 'ver', position: 1, deltaToPole: 0.000, note: 'P1 • Red Bull Racing • Pole, 2024 grid' },
     { driverId: 'lec', position: 2, deltaToPole: 0.319, note: 'P2 • Scuderia Ferrari • +0.319s' },
     { driverId: 'per', position: 3, deltaToPole: 0.335, note: 'P3 • Red Bull Racing • +0.335s' },
     { driverId: 'alo', position: 4, deltaToPole: 0.374, note: 'P4 • Aston Martin • +0.374s' },
@@ -89,7 +89,7 @@ export const RACE_PARTICIPANTS_MAP: Record<string, RaceParticipant[]> = {
   ],
 
   albert_park: [
-    { driverId: 'ver', position: 1, deltaToPole: 0.000, note: 'P1 • Red Bull Racing • 1:15.915 (Pole)' },
+    { driverId: 'ver', position: 1, deltaToPole: 0.000, note: 'P1 • Red Bull Racing • Pole, 2024 grid' },
     { driverId: 'sai', position: 2, deltaToPole: 0.270, note: 'P2 • Scuderia Ferrari • Return from surgery' },
     { driverId: 'per', position: 3, deltaToPole: 0.359, note: 'P3 • Red Bull Racing • +0.359s' },
     { driverId: 'nor', position: 4, deltaToPole: 0.400, note: 'P4 • McLaren Mercedes • +0.400s' },
@@ -112,7 +112,7 @@ export const RACE_PARTICIPANTS_MAP: Record<string, RaceParticipant[]> = {
   ],
 
   monza: [
-    { driverId: 'nor', position: 1, deltaToPole: 0.000, note: 'P1 • McLaren Mercedes • 1:19.327 (Pole)' },
+    { driverId: 'nor', position: 1, deltaToPole: 0.000, note: 'P1 • McLaren Mercedes • Pole, 2024 grid' },
     { driverId: 'pia', position: 2, deltaToPole: 0.109, note: 'P2 • McLaren Mercedes • Front Row Lockout' },
     { driverId: 'rus', position: 3, deltaToPole: 0.113, note: 'P3 • Mercedes-AMG • +0.113s' },
     { driverId: 'lec', position: 4, deltaToPole: 0.134, note: 'P4 • Scuderia Ferrari • Tifosi Favorite' },
@@ -181,7 +181,7 @@ export const RACE_PARTICIPANTS_MAP: Record<string, RaceParticipant[]> = {
   ],
 
   cota: [
-    { driverId: 'nor', position: 1, deltaToPole: 0.000, note: 'P1 • McLaren Mercedes • 1:32.330 (Pole)' },
+    { driverId: 'nor', position: 1, deltaToPole: 0.000, note: 'P1 • McLaren Mercedes • Pole, 2024 grid' },
     { driverId: 'ver', position: 2, deltaToPole: 0.031, note: 'P2 • Red Bull Racing • +0.031s Russell yellow flag' },
     { driverId: 'sai', position: 3, deltaToPole: 0.322, note: 'P3 • Scuderia Ferrari • +0.322s' },
     { driverId: 'lec', position: 4, deltaToPole: 0.410, note: 'P4 • Scuderia Ferrari • +0.410s' },
@@ -250,7 +250,7 @@ export const RACE_PARTICIPANTS_MAP: Record<string, RaceParticipant[]> = {
   ],
 
   las_vegas: [
-    { driverId: 'rus', position: 1, deltaToPole: 0.000, note: 'P1 • Mercedes-AMG • 1:32.312 (Pole in Cold Vegas)' },
+    { driverId: 'rus', position: 1, deltaToPole: 0.000, note: 'P1 • Mercedes-AMG • Pole, 2024 grid' },
     { driverId: 'sai', position: 2, deltaToPole: 0.098, note: 'P2 • Scuderia Ferrari • +0.098s' },
     { driverId: 'gas', position: 3, deltaToPole: 0.352, note: 'P3 • Alpine F1 Team • Heroic Front-Row pace' },
     { driverId: 'lec', position: 4, deltaToPole: 0.471, note: 'P4 • Scuderia Ferrari • +0.471s' },

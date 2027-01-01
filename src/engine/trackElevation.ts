@@ -24,6 +24,24 @@ export function computeTrackElevation(
   const gradeAngleRad = new Array<number>(n).fill(0);
   const gradePct = new Array<number>(n).fill(0);
 
+  const geometry = circuit.geometry;
+  if (geometry) {
+    // Smoothed survey grade; the closing edge wraps to the start of the lap.
+    const m = geometry.grade.length;
+    const z = circuit.telemetry.z;
+    for (let i = 0; i < n; i++) {
+      const at = sArr[i] / geometry.stepM;
+      const lo = Math.floor(at);
+      const frac = at - lo;
+      const mix = (a: number[]) => a[lo % m] * (1 - frac) + a[(lo + 1) % m] * frac;
+      const grade = mix(geometry.grade);
+      elevationM[i] = mix(z);
+      gradeAngleRad[i] = Math.atan(grade);
+      gradePct[i] = grade * 100.0;
+    }
+    return { elevationM, gradeAngleRad, gradePct };
+  }
+
   const tel = circuit.telemetry;
   const baseAlt = circuit.altitudeM || 100.0;
 

@@ -62,17 +62,17 @@ export default function CircuitBlueprint({ circuit }: CircuitBlueprintProps) {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
         <div className="bg-[#0D0F13] border border-[#1E222B] rounded-[2px] p-3">
           <div className="flex items-center justify-between text-xs text-[#94A3B8] mb-1.5">
-            <span className="font-semibold uppercase tracking-wider text-[10px]">FastF1 Pole Benchmark</span>
+            <span className="font-semibold uppercase tracking-wider text-[10px]">Pole Benchmark</span>
             <Flag className="w-3.5 h-3.5 text-[#FF2A54]" strokeWidth={1.5} />
           </div>
           <div className="font-display text-2xl font-bold text-white tabular leading-none">
             {circuit.poleLapTime.toFixed(3)}s
           </div>
           <div className="text-xs text-[#00E5FF] mt-1 font-semibold">
-            Set by {circuit.poleDriver}
+            Set by {circuit.poleDriver}{circuit.poleYear ? `, ${circuit.poleYear}` : ''}
           </div>
           <p className="text-[11px] text-[#64748B] mt-1.5">
-            Official qualifying benchmark ingested directly from timing telemetry.
+            Official time from the latest dry qualifying session of the 2025 rules era.
           </p>
         </div>
 

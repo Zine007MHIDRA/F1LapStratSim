@@ -5,9 +5,9 @@
  * fuel burn mass progression and non-linear Pirelli tyre degradation.
  */
 
-import { CompoundName, CircuitData, StrategyPlanResult, RaceSimulationResult } from './types';
+import { CarParams, CompoundName, CircuitData, StrategyPlanResult, RaceSimulationResult } from './types';
 import { COMPOUNDS, gripMultiplier } from './tyreModel';
-import { car2025 } from './carModel';
+import { car2025, car2026 } from './carModel';
 import { simulateLap } from './lapSim';
 
 const DRY_COMPOUNDS: CompoundName[] = ['soft', 'medium', 'hard'];
@@ -54,7 +54,8 @@ export const TRACK_SC_PROBABILITY: Record<string, { scProb: number; vscProb: num
 };
 
 export interface CircuitSensitivity {
-  baseLapTime: number; // Lap time with 105 kg fuel & 1.0 grip
+  baseLapTime: number; // Lap time with a full race fuel load & 1.0 grip
+  fullFuelKg: number; // that fuel load
   fuelSensitivitySecPerKg: number; // sec / kg
   gripSensitivitySecPerUnit: number; // sec / unit of grip deficit (1 - mu)
 }
@@ -63,21 +64,22 @@ const sensitivityCache = new Map<string, CircuitSensitivity>();
 
 /**
  * Calibrates analytical sensitivity derivatives for a circuit using exactly 3 reference solves.
- * Cached per circuit so subsequent recalculations execute in sub-millisecond time.
+ * Cached per circuit and era so subsequent recalculations execute in sub-millisecond time.
  */
-export function getCircuitSensitivity(circuit: CircuitData): CircuitSensitivity {
-  const cached = sensitivityCache.get(circuit.id);
+export function getCircuitSensitivity(circuit: CircuitData, era: CarParams['era'] = '2025'): CircuitSensitivity {
+  const key = `${circuit.id}:${era}`;
+  const cached = sensitivityCache.get(key);
   if (cached) return cached;
 
-  const baseCar = car2025(circuit.name, 'race');
-  const simStep = 14.0;
+  const baseCar = era === '2026' ? car2026(circuit, 'race') : car2025(circuit, 'race');
+  const fullFuelKg = baseCar.fuelMass;
+  const simStep = 6.0;
 
-  // 1. Heavy fuel reference (105 kg, grip 1.0)
+  // 1. Heavy fuel reference (full race load, grip 1.0)
   const heavy = simulateLap(circuit, baseCar, {
     step: simStep,
-    fuelMassKg: 105.0,
+    fuelMassKg: fullFuelKg,
     gripMultiplier: 1.0,
-    energySolve: false,
   });
 
   // 2. Light fuel reference (10 kg, grip 1.0)
@@ -85,27 +87,26 @@ export function getCircuitSensitivity(circuit: CircuitData): CircuitSensitivity 
     step: simStep,
     fuelMassKg: 10.0,
     gripMultiplier: 1.0,
-    energySolve: false,
   });
 
-  // 3. Worn tyre reference (105 kg, grip 0.90)
+  // 3. Worn tyre reference (full race load, grip 0.90)
   const worn = simulateLap(circuit, baseCar, {
     step: simStep,
-    fuelMassKg: 105.0,
+    fuelMassKg: fullFuelKg,
     gripMultiplier: 0.90,
-    energySolve: false,
   });
 
-  const fuelSens = Math.max(0.015, Math.min(0.060, (heavy.lapTime - light.lapTime) / 95.0));
+  const fuelSens = Math.max(0.015, Math.min(0.060, (heavy.lapTime - light.lapTime) / (fullFuelKg - 10.0)));
   const gripSens = Math.max(2.0, Math.min(120.0, (worn.lapTime - heavy.lapTime) / 0.10));
 
   const sens: CircuitSensitivity = {
     baseLapTime: heavy.lapTime,
+    fullFuelKg,
     fuelSensitivitySecPerKg: fuelSens,
     gripSensitivitySecPerUnit: gripSens,
   };
 
-  sensitivityCache.set(circuit.id, sens);
+  sensitivityCache.set(key, sens);
   return sens;
 }
 
@@ -180,14 +181,15 @@ export function simulateRaceStrategy(
     step?: number;
     scLap?: number;
     dirtyAirLaps?: number;
+    era?: CarParams['era'];
   } = {},
 ): RaceSimulationResult {
   const totalLaps = stintPlan.reduce((acc, s) => acc + s.laps, 0);
   const pitLoss = options.pitLossS ?? circuit.pitLossS ?? 23.0;
-  const initialFuel = options.initialFuelKg ?? 105.0;
+  const sens = getCircuitSensitivity(circuit, options.era);
+  const initialFuel = options.initialFuelKg ?? sens.fullFuelKg;
   const fuelPerLap = initialFuel / Math.max(totalLaps, 1);
 
-  const sens = getCircuitSensitivity(circuit);
   const thermalLoad = circuit.tyreStress ?? 1.0;
 
   const allLapTimes: number[] = [];
@@ -206,7 +208,7 @@ export function simulateRaceStrategy(
       const gMult = gripMultiplier(compound, lapOnTyre, thermalLoad);
 
       // Fast analytical sensitivity formulation calibrated from 3 reference solves
-      const deltaFuel = (currentFuel - 105.0) * sens.fuelSensitivitySecPerKg;
+      const deltaFuel = (currentFuel - sens.fullFuelKg) * sens.fuelSensitivitySecPerKg;
       const deltaGrip = (1.0 - gMult) * sens.gripSensitivitySecPerUnit;
       let lapT = sens.baseLapTime + deltaFuel + deltaGrip;
 
@@ -255,6 +257,7 @@ export function optimizeStrategy(
     pitLossS?: number;
     scLap?: number;
     dirtyAirLaps?: number;
+    era?: CarParams['era'];
   } = {},
 ): StrategyPlanResult[] {
   const plans1 = generate1StopPlans(totalLaps, 8, 3);
@@ -273,6 +276,7 @@ export function optimizeStrategy(
       pitLossS: options.pitLossS,
       scLap: options.scLap,
       dirtyAirLaps: options.dirtyAirLaps,
+      era: options.era,
     });
 
     const pitStopLaps: number[] = [];

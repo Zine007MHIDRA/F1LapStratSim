@@ -26,6 +26,21 @@ export interface CircuitTelemetry {
   z: number[];
 }
 
+/** Measured racing line, sampled every stepM metres from the timing line. */
+export interface CircuitGeometry {
+  lengthM: number;
+  stepM: number;
+  curvature: number[]; // 1/m, unsigned
+  grade: number[]; // dz/ds
+  drs: number[]; // 1 inside a DRS zone
+}
+
+export interface PoleReference {
+  time: number; // seconds
+  driver: string;
+  wet?: boolean; // set in the wet: not comparable with a dry simulation
+}
+
 export interface CircuitData {
   id: string;
   name: string;
@@ -45,10 +60,14 @@ export interface CircuitData {
   airTempC: number;
   poleDriver: string;
   poleLapTime: number;
+  poleYear?: number;
+  pole2026?: PoleReference | null;
   topSpeedKmh: number;
   sectorFractions: [number, number];
   drsZoneCount: number;
   segments: Segment[];
+  geometry?: CircuitGeometry;
+  telemetryLap?: { year: number; driver: string; time: number }; // whose lap `telemetry` is
   telemetry: CircuitTelemetry;
 }
 
@@ -82,10 +101,10 @@ export interface CarParams {
   rho: number; // kg/m^3
   topSpeedKmh: number; // km/h
   // Aero
+  wing: number; // downforce level relative to the shared car
   CdA: number; // m^2 (fixed or corner)
   ClA: number; // m^2 (fixed or corner)
   straightCdA?: number; // m^2 (2026 active aero X-mode)
-  cornerClA?: number; // m^2 (2026 active aero Z-mode)
   drsCdReduction: number;
   drsAvailable: boolean;
   // Powertrain & ERS
@@ -93,11 +112,13 @@ export interface CarParams {
   mgukPowerW: number;
   batteryCapacityJ: number;
   mgukDeployBudgetJ: number | null; // 4.0 MJ cap in 2025, null in 2026
+  recoveryLimitJ?: number; // most energy the MGU-K may recover per lap
   regenEfficiency: number;
   // Tyre & Brakes
   tyreMu: number;
+  loadExponent: number; // grip coefficient vs vertical load (negative)
   frictionEllipseP: number;
-  maxDecelG: number;
+  maxDecelG: number; // total deceleration ceiling, drag included
   // Dynamic Load Transfer Geometry
   wheelbaseM?: number; // meters (e.g. 3.60m)
   cgHeightM?: number; // center of gravity height (e.g. 0.31m)

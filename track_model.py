@@ -462,20 +462,18 @@ TRACK_ENV: Dict[str, dict] = {
     "COTA":              dict(altitude_m=220, track_temp_c=40.0, air_temp_c=28.0),
 }
 
-# Qualifying pole-lap benchmarks for automated validation. The first three are
-# the FastF1-verified targets already used to calibrate the built-in cars; the
-# rest are approximate real poles from recent seasons (UNVERIFIED here -- confirm
-# with validate_fastf1.py locally before trusting the MAE).
+# Official qualifying pole times (Jolpica/Ergast results), used by automated
+# validation. y2026 is None where no comparable dry 2026 session exists.
 TRACK_POLE_BENCHMARKS: Dict[str, dict] = {
-    "Monza":             dict(y2025=78.79, y2026=82.30, top_speed_kmh=372, source="2025 Verstappen 1:18.792 (FastF1)"),
-    "Silverstone":       dict(y2025=84.89, y2026=88.11, top_speed_kmh=305, source="2025 Verstappen / 2026 Antonelli (FastF1)"),
-    "Spa-Francorchamps": dict(y2025=100.56, y2026=104.36, top_speed_kmh=345, source="2025/2026 Antonelli (FastF1)"),
-    "Monaco":            dict(y2025=69.954, y2026=None, top_speed_kmh=289, source="2025 Q Norris 1:09.954 (FastF1)"),
-    "Suzuka":            dict(y2025=86.983, y2026=None, top_speed_kmh=325, source="2025 Q Verstappen 1:26.983 (FastF1)"),
-    "Bahrain":           dict(y2025=89.841, y2026=None, top_speed_kmh=315, source="2025 Q Piastri 1:29.841 (FastF1)"),
-    "Red Bull Ring":     dict(y2025=63.971, y2026=None, top_speed_kmh=324, source="2025 Q Norris 1:03.971 (FastF1)"),
-    "Interlagos":        dict(y2025=69.511, y2026=None, top_speed_kmh=336, source="2025 Q Norris 1:09.511 (FastF1)"),
-    "COTA":              dict(y2025=92.510, y2026=None, top_speed_kmh=324, source="2025 Q Verstappen 1:32.510 (FastF1)"),
+    "Monza":             dict(y2025=78.792, y2026=81.786, top_speed_kmh=372, source="2025 VER 1:18.792 / 2026 GAS 1:21.786"),
+    "Silverstone":       dict(y2025=84.892, y2026=88.111, top_speed_kmh=305, source="2025 VER 1:24.892 / 2026 ANT 1:28.111"),
+    "Spa-Francorchamps": dict(y2025=100.562, y2026=104.361, top_speed_kmh=345, source="2025 NOR 1:40.562 / 2026 ANT 1:44.361"),
+    "Monaco":            dict(y2025=69.954, y2026=72.051, top_speed_kmh=289, source="2025 NOR 1:09.954 / 2026 ANT 1:12.051"),
+    "Suzuka":            dict(y2025=86.983, y2026=88.778, top_speed_kmh=325, source="2025 VER 1:26.983 / 2026 ANT 1:28.778"),
+    "Bahrain":           dict(y2025=89.841, y2026=None, top_speed_kmh=315, source="2025 PIA 1:29.841 / no 2026 race"),
+    "Red Bull Ring":     dict(y2025=63.971, y2026=66.113, top_speed_kmh=324, source="2025 NOR 1:03.971 / 2026 RUS 1:06.113"),
+    "Interlagos":        dict(y2025=69.511, y2026=None, top_speed_kmh=336, source="2025 NOR 1:09.511 / 2026 NOR 1:27.470 (wet, not comparable)"),
+    "COTA":              dict(y2025=92.51, y2026=94.035, top_speed_kmh=324, source="2025 VER 1:32.510 / 2026 ANT 1:34.035"),
 }
 
 # Sector split points as fraction-of-lap-distance (S1 end, S2 end). Real F1

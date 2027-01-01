@@ -79,8 +79,8 @@ export default function TelemetryChart({
   const scaleX = (d: number) => (d / maxDist) * svgWidth;
   const scaleSpeedY = (v: number) => speedH - (v / 380) * speedH;
   const scalePctY = (p: number) => pedalsH - (p / 100) * pedalsH;
-  const scaleGY = (g: number) => gforceH / 2 - (g / 6.0) * (gforceH / 2);
-  const scaleSocY = (socJ: number) => ersH - (socJ / 5.4e6) * ersH;
+  const scaleGY = (g: number) => gforceH / 2 - (g / 8.0) * (gforceH / 2);
+  const scaleSocY = (socJ: number) => ersH - (socJ / 4e6) * ersH;
 
   const realSpeedPath = useMemo(() => {
     if (!realTel.distance || realTel.distance.length === 0) return '';
@@ -353,7 +353,7 @@ export default function TelemetryChart({
               </text>
               <line x1="0" y1={scaleSpeedY(80)} x2={svgWidth} y2={scaleSpeedY(80)} stroke="rgba(255,255,255,0.04)" strokeWidth="1" strokeDasharray="2 4" />
 
-              {/* FastF1 Pole Benchmark Trace (#FF2A54 - Solid 1.5px) */}
+              {/* Measured pole lap trace (#FF2A54 - Solid 1.5px) */}
               {realSpeedPath && (
                 <polyline
                   points={realSpeedPath}
@@ -408,13 +408,13 @@ export default function TelemetryChart({
                 G-FORCE (G)
               </text>
               <text x="6" y="26" fill="#64748B" fontSize="8" fontFamily="var(--font-ibm-plex-mono), monospace">
-                +4G
+                +8G
               </text>
               <text x="6" y={gforceH / 2 - 2} fill="#64748B" fontSize="8" fontFamily="var(--font-ibm-plex-mono), monospace">
                 0G
               </text>
               <text x="6" y={gforceH - 4} fill="#64748B" fontSize="8" fontFamily="var(--font-ibm-plex-mono), monospace">
-                -4G
+                -8G
               </text>
 
               <polyline
@@ -444,7 +444,7 @@ export default function TelemetryChart({
                 ERS ENERGY (MJ)
               </text>
               <text x="6" y="26" fill="#64748B" fontSize="8" fontFamily="var(--font-ibm-plex-mono), monospace">
-                5.4 MJ
+                4.0 MJ
               </text>
               <text x="6" y={ersH - 4} fill="#64748B" fontSize="8" fontFamily="var(--font-ibm-plex-mono), monospace">
                 0 MJ

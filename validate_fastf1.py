@@ -125,9 +125,8 @@ def dry_run(step: float = 2.0):
     print("-" * len(header))
     print(f"2025  lap-time MAE = {_mae(err25):.3f} s   RMSE = {_rmse(err25):.3f} s   (n={len(err25)})")
     print(f"2026  lap-time MAE = {_mae(err26):.3f} s   RMSE = {_rmse(err26):.3f} s   (n={len(err26)})")
-    print("\nNote: all 9 circuits' 2025-era benchmarks are now FastF1-verified real poles "
-          "(see TRACK_POLE_BENCHMARKS 'source'). 2026-era benchmarks are still only set for "
-          "Monza/Silverstone/Spa -- the other six have y2026=None pending a future pass.")
+    print("\nNote: references are official pole times. Bahrain (no 2026 race) and "
+          "Interlagos (wet 2026 qualifying) have no comparable 2026 reference.")
 
 
 # ---------------------------------------------------------------------------

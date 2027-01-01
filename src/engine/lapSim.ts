@@ -4,22 +4,28 @@
  * Complete client-side implementation of validated lap_sim.py.
  */
 
-import { CarParams, CircuitData, LapSimulationResult, Segment } from './types';
+import { CarParams, CircuitData, CircuitGeometry, LapSimulationResult, Segment } from './types';
 import {
   G,
   maxCornerSpeed,
   maxTractionAccel,
   maxBrakeDecel,
-  dragForce,
   downforceForce,
+  driveAccel,
+  engineAccel,
+  flatEquivalentRadius,
+  mgukPowerLimitW,
+  resistanceAccel,
 } from './carModel';
+import { segmentBanking } from './banking';
 import { computeTrackElevation } from './trackElevation';
 
 const DRS_MIN_STRAIGHT_M = 150.0;
 const DRS_SPEED_THRESHOLD_KMH = 200.0;
-const MAX_LATERAL_G = 6.0;
 const N_SWEEPS = 3;
 const ERS_ITERS = 3;
+const ERS_ITERS_RACE = 12;
+const SOC_TOLERANCE_J = 20_000;
 
 export interface DiscretizedTrack {
   s: number[];
@@ -62,12 +68,79 @@ export function buildDistanceAxis(segments: Segment[], step: number = 3.0): Disc
   return { s, radius, segIdx, dsArr, lapLengthM: cumDist };
 }
 
+/** Below this curvature the line is treated as straight (radius over 2 km). */
+const STRAIGHT_CURVATURE = 1 / 2000;
+const X_MODE_MIN_RADIUS_M = 500.0;
+const X_MODE_MIN_LENGTH_M = 200.0;
+
+/**
+ * Samples the measured racing line along the lap. Segments only label the
+ * points here; corner radius comes from the line itself.
+ */
+export function buildMeasuredAxis(
+  geometry: CircuitGeometry,
+  segments: Segment[],
+  step: number = 3.0,
+): DiscretizedTrack {
+  const { lengthM, stepM, curvature } = geometry;
+  const n = Math.max(50, Math.round(lengthM / step));
+  const ds = lengthM / n;
+  const s = new Array<number>(n);
+  const radius = new Array<number>(n);
+  const segIdx = new Array<number>(n);
+
+  // Averaging over each cell keeps tight corners from being skipped when the
+  // step is coarser than the data.
+  const m = curvature.length;
+  const samples = Math.max(1, Math.ceil(ds / stepM));
+  let seg = 0;
+  let segEnd = segments[0]?.length ?? lengthM;
+
+  for (let i = 0; i < n; i++) {
+    s[i] = i * ds;
+    let k = 0;
+    for (let j = 0; j < samples; j++) {
+      const at = (s[i] + ((j + 0.5) / samples - 0.5) * ds + lengthM) / stepM;
+      const lo = Math.floor(at);
+      const frac = at - lo;
+      k += curvature[lo % m] * (1 - frac) + curvature[(lo + 1) % m] * frac;
+    }
+    k /= samples;
+    radius[i] = k > STRAIGHT_CURVATURE ? 1 / k : Infinity;
+    while (s[i] >= segEnd && seg < segments.length - 1) segEnd += segments[++seg].length;
+    segIdx[i] = seg;
+  }
+
+  return { s, radius, segIdx, dsArr: new Array<number>(n).fill(ds), lapLengthM: lengthM };
+}
+
+/** Low-drag zones: marked DRS zones in 2025, every real straight in 2026. */
+function measuredLowDrag(geometry: CircuitGeometry, s: number[], radius: number[], car: CarParams): boolean[] {
+  const m = geometry.drs.length;
+  if (car.era === '2026') {
+    const flat = radius.map((r) => r > X_MODE_MIN_RADIUS_M);
+    const n = flat.length;
+    const start = flat.indexOf(false);
+    const zone = new Array<boolean>(n).fill(start < 0);
+    const minPoints = X_MODE_MIN_LENGTH_M / (geometry.lengthM / n);
+    for (let k = 1, run = 0; start >= 0 && k <= n; k++) {
+      if (flat[(start + k) % n]) run++;
+      else {
+        if (run >= minPoints) for (let j = 1; j <= run; j++) zone[(start + k - j) % n] = true;
+        run = 0;
+      }
+    }
+    return zone;
+  }
+  return s.map((d) => car.drsAvailable && geometry.drs[Math.round(d / geometry.stepM) % m] === 1);
+}
+
 function drsEligibility(
   segments: Segment[],
   segIdx: number[],
   car: CarParams,
 ): boolean[] {
-  if (!car.drsAvailable) {
+  if (!car.drsAvailable && car.era !== '2026') {
     return new Array(segIdx.length).fill(false);
   }
   const explicit = segments.some((s) => s.kind === 'straight' && s.drs);
@@ -80,7 +153,7 @@ function drsEligibility(
 
 function lateralG(v: number, r: number): number {
   if (!isFinite(r) || r <= 0) return 0.0;
-  return Math.min((v * v) / (r * G), MAX_LATERAL_G);
+  return (v * v) / (r * G);
 }
 
 function edgeDt(vProfile: number[], dsArr: number[]): number[] {
@@ -108,8 +181,14 @@ function integrateErs(
   dsArr: number[],
   dtArr: number[],
   car: CarParams,
+  radius: number[],
+  drsEligible: boolean[],
+  gradeAngleRad: number[],
+  previousErsPower: number[],
+  socStartJ: number,
 ) {
   const n = vProfile.length;
+  const m = car.totalMass;
   const aEdge = edgeAccel(vProfile, dsArr);
 
   const ersPower = new Array<number>(n).fill(0);
@@ -117,19 +196,27 @@ function integrateErs(
   const clipFlags = new Array<boolean>(n).fill(false);
 
   const cap = car.batteryCapacityJ;
-  let battery = cap;
+  let battery = socStartJ;
   const budget = car.mgukDeployBudgetJ;
   let deployedJ = 0.0;
   let harvestedJ = 0.0;
-  const regenW = car.era === '2026' ? 350_000.0 * car.regenEfficiency : 120_000.0 * car.regenEfficiency;
+  const regenW = car.mgukPowerW * car.regenEfficiency;
+  const recoveryLimit = car.recoveryLimitJ ?? Infinity;
 
   for (let i = 0; i < n; i++) {
     const dt = dtArr[i];
-    const a = aEdge[i];
+    const speed = Math.max(1.0, vProfile[i]);
+    const latG = lateralG(speed, radius[i]);
+    const isDrs = drsEligible[i] && speed * 3.6 > DRS_SPEED_THRESHOLD_KMH;
+    const demandA = aEdge[i] + resistanceAccel(speed, car, isDrs, gradeAngleRad[i]);
 
-    if (a > 0.15) {
-      // Accelerating -> deploy MGU-K
-      const wantJ = car.mgukPowerW * dt;
+    if (demandA > 0) {
+      // On throttle. Only power the rear tyres can use is drawn from the battery.
+      const usableW = driveAccel(speed, car, latG, null) * m * speed - car.icePowerW;
+      const fullThrottle = demandA >= 0.95 * driveAccel(speed, car, latG, previousErsPower[i]);
+      const wantW = fullThrottle ? usableW : demandA * m * speed - car.icePowerW;
+      const limitW = Math.max(0, Math.min(mgukPowerLimitW(speed, car), wantW));
+      const wantJ = limitW * dt;
       let availJ = wantJ;
       if (budget !== null) {
         availJ = Math.min(availJ, Math.max(budget - deployedJ, 0.0));
@@ -137,30 +224,22 @@ function integrateErs(
       if (car.era === '2026') {
         availJ = Math.min(availJ, Math.max(battery, 0.0));
       }
-      const frac = wantJ > 1e-9 ? availJ / wantJ : 0.0;
-      ersPower[i] = car.mgukPowerW * frac;
+      const frac = wantJ > 1e-9 ? availJ / wantJ : 1.0;
+      ersPower[i] = limitW * frac;
       deployedJ += availJ;
       battery -= availJ;
 
-      const nearEmpty = car.era === '2026' && battery < 0.05 * cap;
-      if (vProfile[i] * 3.6 > 150.0 && (frac < 0.9 || nearEmpty)) {
-        clipFlags[i] = true;
-      }
-    } else if (a < -0.15) {
-      // Braking -> harvest regen
-      let harvJ = regenW * dt;
-      if (car.era === '2026') {
-        harvJ = Math.min(harvJ, Math.max(cap - battery, 0.0));
-        battery += harvJ;
-      }
-      harvestedJ += harvJ;
+      if (fullThrottle && speed * 3.6 > 150.0 && wantJ > 1e-9 && frac < 0.9) clipFlags[i] = true;
     } else {
-      // Cruise / lift-and-coast
-      if (car.era === '2026') {
-        const harvJ = Math.min(0.35 * regenW * dt, Math.max(cap - battery, 0.0));
-        battery += harvJ;
-        harvestedJ += harvJ;
-      }
+      // Braking -> harvest, up to what the brakes absorb and the lap limit allows
+      const harvJ = Math.min(
+        regenW * dt,
+        -demandA * m * speed * dt,
+        Math.max(recoveryLimit - harvestedJ, 0.0),
+        car.era === '2026' ? Math.max(cap - battery, 0.0) : Infinity,
+      );
+      battery += harvJ;
+      harvestedJ += harvJ;
     }
 
     if (car.era === '2025') {
@@ -174,7 +253,7 @@ function integrateErs(
     if (clipFlags[i]) clipDistanceM += dsArr[i];
   }
 
-  let minSocJ = cap;
+  let minSocJ = socStartJ;
   for (let i = 0; i < n; i++) {
     if (socTrace[i] < minSocJ) minSocJ = socTrace[i];
   }
@@ -186,7 +265,7 @@ function integrateErs(
       harvestedJ,
       socTrace,
       minSocJ,
-      socStartJ: cap,
+      socStartJ,
       clipDistanceM,
       energySolved: true,
     },
@@ -282,6 +361,7 @@ function derivePedals(
   drsEligible: boolean[],
   car: CarParams,
   ersPower: number[],
+  gradeAngleRad: number[],
 ) {
   const n = vProfile.length;
   const throttlePct = new Array<number>(n).fill(0);
@@ -293,20 +373,18 @@ function derivePedals(
     const vPrev = vProfile[i - 1];
     const vCur = vProfile[i];
     const aActual = (vCur * vCur - vPrev * vPrev) / (2.0 * Math.max(ds, 1e-4));
-    const latGDemand = lateralG(vPrev, radius[i]);
-    const isDrs = drsEligible[i] && vPrev * 3.6 > DRS_SPEED_THRESHOLD_KMH;
+    const latGDemand = lateralG(vPrev, radius[i - 1]);
+    const isDrs = drsEligible[i - 1] && vPrev * 3.6 > DRS_SPEED_THRESHOLD_KMH;
 
-    if (aActual > 0.05) {
-      const aMax = maxTractionAccel(vPrev, car, latGDemand, isDrs, ersPower[i]);
-      throttlePct[i] = Math.min(100, Math.max(0, (aActual / Math.max(aMax, 1e-3)) * 100));
-    } else if (aActual < -0.05) {
-      const aBrake = maxBrakeDecel(vPrev, car, latGDemand);
-      brakePct[i] = Math.min(100, Math.max(0, (Math.abs(aActual) / Math.max(aBrake, 1e-3)) * 100));
+    // Force the driver must ask for = what the car did + what drag and grade took.
+    // Measured against the engine, so a traction-limited exit reads as part throttle.
+    const demand = aActual + resistanceAccel(vPrev, car, isDrs, gradeAngleRad[i - 1]);
+    if (demand >= 0) {
+      const available = engineAccel(vPrev, car, ersPower[i - 1]);
+      throttlePct[i] = Math.min(100, (demand / Math.max(available, 1e-3)) * 100);
     } else {
-      const fDrag = dragForce(vPrev, car, isDrs);
-      const totalPower = car.icePowerW + ersPower[i];
-      const engineForceMax = totalPower / Math.max(vPrev, 5.0);
-      throttlePct[i] = Math.min(100, Math.max(0, (fDrag / Math.max(engineForceMax, 1e-3)) * 100));
+      const aBrake = maxBrakeDecel(vPrev, car, latGDemand, gradeAngleRad[i - 1]);
+      brakePct[i] = Math.min(100, (-aActual / Math.max(aBrake, 1e-3)) * 100);
     }
 
     // Realistic F1 8-speed gearbox logic based on speed (km/h)
@@ -356,9 +434,15 @@ export function simulateLap(
     tyreMu: car.tyreMu * gripMult,
   };
 
-  const { s, radius, segIdx, dsArr, lapLengthM } = buildDistanceAxis(circuit.segments, step);
+  const { s, radius: roadRadius, segIdx, dsArr, lapLengthM } = circuit.geometry
+    ? buildMeasuredAxis(circuit.geometry, circuit.segments, step)
+    : buildDistanceAxis(circuit.segments, step);
   const { elevationM, gradeAngleRad, gradePct } = computeTrackElevation(circuit, s, lapLengthM);
   const n = s.length;
+
+  // What the tyres feel: banked corners act like wider flat ones
+  const banking = segmentBanking(circuit);
+  const radius = roadRadius.map((r, i) => flatEquivalentRadius(r, banking[segIdx[i]], effCar));
 
   // 1. Calculate corner and mechanical top-speed ceilings
   const vCap = new Array<number>(n);
@@ -367,7 +451,9 @@ export function simulateLap(
     vCap[i] = Math.min(maxV, maxCornerSpeed(radius[i], effCar));
   }
 
-  const drsEligible = drsEligibility(circuit.segments, segIdx, effCar);
+  const drsEligible = circuit.geometry
+    ? measuredLowDrag(circuit.geometry, s, roadRadius, effCar)
+    : drsEligibility(circuit.segments, segIdx, effCar);
 
   // 2. Unconstrained speed profile (full MGU-K)
   let ersPower = new Array<number>(n).fill(effCar.mgukPowerW);
@@ -386,12 +472,21 @@ export function simulateLap(
   };
 
   if (doEnergySolve) {
-    for (let iter = 0; iter < ERS_ITERS; iter++) {
+    // A qualifying lap starts full and may end empty. A race lap in 2026 has to
+    // hand over as much charge as it was given, so solve for that level.
+    const sustaining = effCar.era === '2026' && effCar.trim === 'race';
+    let socStartJ = effCar.batteryCapacityJ;
+    for (let iter = 0; iter < (sustaining ? ERS_ITERS_RACE : ERS_ITERS); iter++) {
       const dtTmp = edgeDt(v, dsArr);
-      const res = integrateErs(v, dsArr, dtTmp, effCar);
+      const res = integrateErs(v, dsArr, dtTmp, effCar, radius, drsEligible, gradeAngleRad, ersPower, socStartJ);
       ersPower = res.ersPower;
       ersDiagnostics = res.diagnostics;
       v = converge(vCap, dsArr, radius, drsEligible, effCar, ersPower, gradeAngleRad, 2);
+      if (sustaining) {
+        const socEndJ = res.diagnostics.socTrace[n - 1];
+        if (iter >= ERS_ITERS && Math.abs(socEndJ - socStartJ) < SOC_TOLERANCE_J) break;
+        socStartJ = socEndJ;
+      }
     }
   }
 
@@ -438,7 +533,7 @@ export function simulateLap(
   const speedFreeKmh = new Array<number>(n);
 
   for (let i = 0; i < n; i++) {
-    gLat[i] = lateralG(v[i], radius[i]);
+    gLat[i] = lateralG(v[i], roadRadius[i]);
     gLong[i] = aEdge[i] / G;
     gTotal[i] = Math.hypot(gLat[i], gLong[i]);
     speedKmh[i] = v[i] * 3.6;
@@ -473,7 +568,7 @@ export function simulateLap(
   const frontStaticFrac = effCar.frontWeightFraction ?? 0.455;
 
   for (let i = 0; i < n; i++) {
-    const dfTotal = downforceForce(v[i], effCar, radius[i] < Infinity);
+    const dfTotal = downforceForce(v[i], effCar);
     const dfFront = dfTotal * 0.45;
     const dfRear = dfTotal * 0.55;
     const deltaLoad = (effCar.totalMass * aEdge[i] * h) / L;
@@ -489,6 +584,7 @@ export function simulateLap(
     drsEligible,
     effCar,
     ersPower,
+    gradeAngleRad,
   );
 
   return {

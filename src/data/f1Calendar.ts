@@ -52,7 +52,7 @@ export const F1_CALENDAR: Record<string, RaceWeekendInfo> = {
     airTempC: 27.5,
     humidityPct: 62,
     windDesc: '3.2 m/s RED SEA CROSSWIND AT T22',
-    poleBenchmark: '1:27.472 (VER)',
+    poleBenchmark: '1:27.294 (VER)',
     circuit: getCircuit('jeddah'),
   },
   albert_park: {
@@ -69,7 +69,7 @@ export const F1_CALENDAR: Record<string, RaceWeekendInfo> = {
     airTempC: 22.0,
     humidityPct: 45,
     windDesc: '4.0 m/s GUSTS OFF PORT PHILLIP BAY',
-    poleBenchmark: '1:15.915 (VER)',
+    poleBenchmark: '1:15.096 (NOR)',
     circuit: getCircuit('albert_park'),
   },
   suzuka: {
@@ -103,7 +103,7 @@ export const F1_CALENDAR: Record<string, RaceWeekendInfo> = {
     airTempC: 21.0,
     humidityPct: 58,
     windDesc: '2.8 m/s TAILWIND DOWN 1.2 KM STRAIGHT',
-    poleBenchmark: '1:33.660 (VER)',
+    poleBenchmark: '1:30.641 (PIA)',
     circuit: getCircuit('shanghai'),
   },
   miami: {
@@ -120,7 +120,7 @@ export const F1_CALENDAR: Record<string, RaceWeekendInfo> = {
     airTempC: 29.5,
     humidityPct: 68,
     windDesc: '4.5 m/s ATLANTIC BREEZE INTO CHICANE T14',
-    poleBenchmark: '1:27.241 (VER)',
+    poleBenchmark: '1:26.204 (VER)',
     circuit: getCircuit('miami'),
   },
   imola: {
@@ -137,7 +137,7 @@ export const F1_CALENDAR: Record<string, RaceWeekendInfo> = {
     airTempC: 24.5,
     humidityPct: 52,
     windDesc: '2.5 m/s HEADWIND CLIMBING PIRATELLA',
-    poleBenchmark: '1:14.746 (VER)',
+    poleBenchmark: '1:14.670 (PIA)',
     circuit: getCircuit('imola'),
   },
   monaco: {
@@ -171,7 +171,7 @@ export const F1_CALENDAR: Record<string, RaceWeekendInfo> = {
     airTempC: 21.0,
     humidityPct: 60,
     windDesc: '3.6 m/s GUSTS ACROSS ST. LAWRENCE RIVER',
-    poleBenchmark: '1:12.000 (RUS)',
+    poleBenchmark: '1:10.899 (RUS)',
     circuit: getCircuit('montreal'),
   },
   barcelona: {
@@ -188,7 +188,7 @@ export const F1_CALENDAR: Record<string, RaceWeekendInfo> = {
     airTempC: 30.2,
     humidityPct: 48,
     windDesc: '3.0 m/s MEDITERRANEAN HEADWIND AT T1',
-    poleBenchmark: '1:11.383 (NOR)',
+    poleBenchmark: '1:11.546 (PIA)',
     circuit: getCircuit('barcelona'),
   },
   red_bull_ring: {
@@ -222,7 +222,7 @@ export const F1_CALENDAR: Record<string, RaceWeekendInfo> = {
     airTempC: 20.5,
     humidityPct: 62,
     windDesc: '6.8 m/s CROSSWIND AT MAGGOTTS/BECKETTS',
-    poleBenchmark: '1:24.890 (VER)',
+    poleBenchmark: '1:24.892 (VER)',
     circuit: getCircuit('silverstone'),
   },
   hungaroring: {
@@ -239,7 +239,7 @@ export const F1_CALENDAR: Record<string, RaceWeekendInfo> = {
     airTempC: 33.0,
     humidityPct: 35,
     windDesc: '1.8 m/s LIGHT BREEZE IN BASIN',
-    poleBenchmark: '1:15.227 (NOR)',
+    poleBenchmark: '1:15.372 (LEC)',
     circuit: getCircuit('hungaroring'),
   },
   spa: {
@@ -256,7 +256,7 @@ export const F1_CALENDAR: Record<string, RaceWeekendInfo> = {
     airTempC: 17.8,
     humidityPct: 78,
     windDesc: '2.1 m/s TAILWIND UP EAU ROUGE/RAIDILLON',
-    poleBenchmark: '1:40.560 (VER)',
+    poleBenchmark: '1:40.562 (NOR)',
     circuit: getCircuit('spa'),
   },
   zandvoort: {
@@ -273,7 +273,7 @@ export const F1_CALENDAR: Record<string, RaceWeekendInfo> = {
     airTempC: 19.5,
     humidityPct: 70,
     windDesc: '7.2 m/s NORTH SEA GUSTS THROUGH HUGENHOLTZ',
-    poleBenchmark: '1:09.673 (NOR)',
+    poleBenchmark: '1:08.662 (PIA)',
     circuit: getCircuit('zandvoort'),
   },
   monza: {
@@ -290,7 +290,7 @@ export const F1_CALENDAR: Record<string, RaceWeekendInfo> = {
     airTempC: 28.1,
     humidityPct: 54,
     windDesc: '3.4 m/s HEADWIND INTO PRIMA VARIANTE',
-    poleBenchmark: '1:18.810 (NOR)',
+    poleBenchmark: '1:18.792 (VER)',
     circuit: getCircuit('monza'),
   },
   baku: {
@@ -307,7 +307,7 @@ export const F1_CALENDAR: Record<string, RaceWeekendInfo> = {
     airTempC: 26.5,
     humidityPct: 48,
     windDesc: '6.0 m/s CASPIAN COASTAL CROSSWIND ON MAIN STRAIGHT',
-    poleBenchmark: '1:41.365 (LEC)',
+    poleBenchmark: '1:41.117 (VER)',
     circuit: getCircuit('baku'),
   },
   singapore: {
@@ -324,7 +324,7 @@ export const F1_CALENDAR: Record<string, RaceWeekendInfo> = {
     airTempC: 30.5,
     humidityPct: 82,
     windDesc: '1.0 m/s EQUATORIAL CALM',
-    poleBenchmark: '1:29.525 (NOR)',
+    poleBenchmark: '1:29.158 (RUS)',
     circuit: getCircuit('singapore'),
   },
   cota: {
@@ -341,7 +341,7 @@ export const F1_CALENDAR: Record<string, RaceWeekendInfo> = {
     airTempC: 25.4,
     humidityPct: 44,
     windDesc: '4.2 m/s HEADWIND INTO TURN 1',
-    poleBenchmark: '1:32.330 (VER)',
+    poleBenchmark: '1:32.510 (VER)',
     circuit: getCircuit('cota'),
   },
   mexico_city: {
@@ -358,7 +358,7 @@ export const F1_CALENDAR: Record<string, RaceWeekendInfo> = {
     airTempC: 23.0,
     humidityPct: 35,
     windDesc: '2.0 m/s HIGH ALTITUDE LIGHT BREEZE',
-    poleBenchmark: '1:17.166 (LEC)',
+    poleBenchmark: '1:15.586 (NOR)',
     circuit: getCircuit('mexico_city'),
   },
   interlagos: {
@@ -392,7 +392,7 @@ export const F1_CALENDAR: Record<string, RaceWeekendInfo> = {
     airTempC: 11.5,
     humidityPct: 22,
     windDesc: '3.5 m/s DESERT NIGHT DOWNDRAFT DOWN STRIP',
-    poleBenchmark: '1:32.726 (LEC)',
+    poleBenchmark: '1:32.312 (RUS, 2024)',
     circuit: getCircuit('las_vegas'),
   },
   lusail: {
@@ -409,7 +409,7 @@ export const F1_CALENDAR: Record<string, RaceWeekendInfo> = {
     airTempC: 26.0,
     humidityPct: 55,
     windDesc: '5.2 m/s DESERT CROSSWIND AT T12-T14 TRIPLE APEX',
-    poleBenchmark: '1:23.778 (VER)',
+    poleBenchmark: '1:19.387 (PIA)',
     circuit: getCircuit('lusail'),
   },
   yas_marina: {
@@ -426,7 +426,7 @@ export const F1_CALENDAR: Record<string, RaceWeekendInfo> = {
     airTempC: 26.5,
     humidityPct: 58,
     windDesc: '2.4 m/s PERSIAN GULF BREEZE UNDER HOTEL',
-    poleBenchmark: '1:23.445 (VER)',
+    poleBenchmark: '1:22.207 (VER)',
     circuit: getCircuit('yas_marina'),
   },
 };

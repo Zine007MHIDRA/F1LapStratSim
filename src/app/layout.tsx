@@ -26,8 +26,8 @@ const ibmPlexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   title: 'BOX BOX // Formula 1 Pit-Wall Simulator',
   description:
-    'Energy-constrained quasi-static vehicle dynamics simulator with authentic FastF1 telemetry, 2025 vs 2026 technical regulations, and combinatorial pit stop optimizer.',
-  keywords: ['Formula 1', 'Lap Time Simulation', 'FastF1', 'Pirelli Tyre Model', 'Race Strategy Optimizer', 'BOX BOX'],
+    'Energy-constrained quasi-static vehicle dynamics simulator with measured OpenF1 qualifying telemetry, 2025 vs 2026 technical regulations, and combinatorial pit stop optimizer.',
+  keywords: ['Formula 1', 'Lap Time Simulation', 'OpenF1', 'Pirelli Tyre Model', 'Race Strategy Optimizer', 'BOX BOX'],
 };
 
 export const viewport: Viewport = {

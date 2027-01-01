@@ -2,7 +2,7 @@
 
 import React, { useState, useMemo } from 'react';
 import { CircuitData, CompoundName } from '../engine/types';
-import { car2025, car2026 } from '../engine/carModel';
+import { car2025, car2026, withWingChange } from '../engine/carModel';
 import { simulateLap } from '../engine/lapSim';
 import { COMPOUNDS, gripMultiplier } from '../engine/tyreModel';
 import TrackMap from './TrackMap';
@@ -69,15 +69,9 @@ export default function SimulatorView({ circuit, era }: SimulatorViewProps) {
 
   // Derive configured car model
   const car = useMemo(() => {
-    const base = era === '2025' ? car2025(circuit.name, trim) : car2026(circuit.name, trim);
-    const aeroMult = 1.0 + aeroOffset / 100.0;
-    return {
-      ...base,
-      ClA: base.ClA * aeroMult,
-      CdA: base.CdA * (1.0 + (aeroOffset / 100.0) * 0.4),
-      cornerClA: base.cornerClA ? base.cornerClA * aeroMult : undefined,
-    };
-  }, [era, circuit.name, trim, aeroOffset]);
+    const base = era === '2025' ? car2025(circuit, trim) : car2026(circuit, trim);
+    return withWingChange(base, aeroOffset / 100.0);
+  }, [era, circuit, trim, aeroOffset]);
 
   // Run physics engine simulation (<2 ms client-side)
   const simulation = useMemo(() => {
@@ -91,7 +85,8 @@ export default function SimulatorView({ circuit, era }: SimulatorViewProps) {
   }, [circuit, car, compound]);
 
   // Pole comparison delta
-  const poleDelta = simulation.lapTime - circuit.poleLapTime;
+  const pole = era === '2026' ? circuit.pole2026 : { time: circuit.poleLapTime, driver: circuit.poleDriver, wet: false };
+  const poleDelta = pole ? simulation.lapTime - pole.time : 0;
   const isFasterThanPole = poleDelta <= 0;
 
   const formatLapTime = (timeS: number) => {
@@ -136,18 +131,20 @@ export default function SimulatorView({ circuit, era }: SimulatorViewProps) {
               </span>
             </div>
             <div className="flex items-center gap-1.5 mt-1">
-              <span
-                className={`text-[10px] font-mono font-bold px-1.5 py-0.2 rounded-[1px] tabular ${
-                  isFasterThanPole
-                    ? 'bg-[#00E676]/20 text-[#00E676] border border-[#00E676]/40'
-                    : 'bg-[#FF2A54]/20 text-[#FF2A54] border border-[#FF2A54]/40'
-                }`}
-              >
-                {isFasterThanPole ? '-' : '+'}
-                {Math.abs(poleDelta).toFixed(3)}s vs Pole
-              </span>
+              {pole && !pole.wet && (
+                <span
+                  className={`text-[10px] font-mono font-bold px-1.5 py-0.2 rounded-[1px] tabular ${
+                    isFasterThanPole
+                      ? 'bg-[#00E676]/20 text-[#00E676] border border-[#00E676]/40'
+                      : 'bg-[#FF2A54]/20 text-[#FF2A54] border border-[#FF2A54]/40'
+                  }`}
+                >
+                  {isFasterThanPole ? '-' : '+'}
+                  {Math.abs(poleDelta).toFixed(3)}s vs Pole
+                </span>
+              )}
               <span className="text-[10px] font-mono text-[#64748B] tabular hidden sm:inline">
-                {circuit.poleDriver} {formatLapTime(circuit.poleLapTime)}
+                {pole ? `${pole.driver} ${formatLapTime(pole.time)}${pole.wet ? ' (wet)' : ''}` : 'No 2026 qualifying held'}
               </span>
             </div>
           </div>
@@ -164,7 +161,7 @@ export default function SimulatorView({ circuit, era }: SimulatorViewProps) {
               <span className="text-xs font-mono text-[#64748B]">km/h</span>
             </div>
             <span className="text-[10px] font-mono text-[#00E5FF] tabular mt-1 block">
-              Benchmark: {circuit.topSpeedKmh} km/h
+              {era === '2026' ? '2025 benchmark' : 'Benchmark'}: {circuit.topSpeedKmh} km/h
             </span>
           </div>
 
@@ -352,7 +349,7 @@ export default function SimulatorView({ circuit, era }: SimulatorViewProps) {
                 HYBRID ERS ENERGY TELEMETRY
               </span>
               <span className="text-[10px] text-[#00E5FF] font-bold">
-                {era === '2025' ? '4.0 MJ BUDGET (MGU-K)' : '5.4 MJ STORE (ACTIVE REGEN)'}
+                {era === '2025' ? '4.0 MJ BUDGET (MGU-K)' : '4.0 MJ STORE (ACTIVE REGEN)'}
               </span>
             </div>
             <div className="grid grid-cols-3 gap-2">

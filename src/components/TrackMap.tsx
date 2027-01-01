@@ -344,13 +344,13 @@ export default function TrackMap({
     }
 
     // 4. Corner apex badges
-    const corners: { name: string; number: number; x: number; y: number }[] = [];
-    let cornerCount = 0;
+    const corners: { name: string; number: string; x: number; y: number }[] = [];
     let runningDist = 0;
 
     for (const seg of circuit.segments) {
-      if (seg.kind === 'corner') {
-        cornerCount++;
+      // Official turn number(s), e.g. "5" or "5-6"; unnumbered curves get no badge
+      const turn = seg.kind === 'corner' ? /^Turn (\d+(?:-\d+)?)/.exec(seg.name)?.[1] : undefined;
+      if (turn) {
         const apexDist = runningDist + seg.length * 0.5;
 
         let closestIdx = 0;
@@ -371,7 +371,7 @@ export default function TrackMap({
 
         corners.push({
           name: seg.name,
-          number: cornerCount,
+          number: turn,
           x: svgP.x + (vx / vLen) * pushDist,
           y: svgP.y + (vy / vLen) * pushDist,
         });

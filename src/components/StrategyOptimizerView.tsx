@@ -1,16 +1,17 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { CircuitData, StrategyPlanResult } from '../engine/types';
+import { CarParams, CircuitData, StrategyPlanResult } from '../engine/types';
 import { optimizeStrategy, simulateRaceStrategy, TRACK_SC_PROBABILITY } from '../engine/strategyOptimizer';
 import { COMPOUNDS } from '../engine/tyreModel';
 import { ShieldAlert, AlertCircle, Wind } from 'lucide-react';
 
 interface StrategyOptimizerViewProps {
   circuit: CircuitData;
+  era: CarParams['era'];
 }
 
-export default function StrategyOptimizerView({ circuit }: StrategyOptimizerViewProps) {
+export default function StrategyOptimizerView({ circuit, era }: StrategyOptimizerViewProps) {
   const [totalLaps, setTotalLaps] = useState<number>(circuit.raceLaps || 53);
   const [pitLossS, setPitLossS] = useState<number>(circuit.pitLossS || 23.0);
   const [include2Stop, setInclude2Stop] = useState<boolean>(true);
@@ -27,8 +28,9 @@ export default function StrategyOptimizerView({ circuit }: StrategyOptimizerView
       pitLossS,
       scLap: scLap ?? undefined,
       dirtyAirLaps: simulateDirtyAir ? 12 : 0,
+      era,
     });
-  }, [circuit, totalLaps, include2Stop, pitLossS, scLap, simulateDirtyAir]);
+  }, [circuit, era, totalLaps, include2Stop, pitLossS, scLap, simulateDirtyAir]);
 
   // Selected strategy detailed race breakdown
   const activePlan = strategies[selectedPlanIdx] || strategies[0];
@@ -40,8 +42,9 @@ export default function StrategyOptimizerView({ circuit }: StrategyOptimizerView
       step: 15.0,
       scLap: scLap ?? undefined,
       dirtyAirLaps: simulateDirtyAir ? 12 : 0,
+      era,
     });
-  }, [circuit, activePlan, pitLossS, scLap, simulateDirtyAir]);
+  }, [circuit, era, activePlan, pitLossS, scLap, simulateDirtyAir]);
 
   const formatRaceTime = (seconds: number) => {
     const hours = Math.floor(seconds / 3600);

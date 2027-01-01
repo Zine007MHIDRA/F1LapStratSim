@@ -1,0 +1,305 @@
+{
+  "source": "Official qualifying results (Jolpica/Ergast). Las Vegas uses 2024 because 2025 qualifying was wet. y2026 is null where no 2026 qualifying was held; wet=true means the time is not comparable with a dry simulation.",
+  "circuits": {
+    "bahrain": {
+      "officialLengthM": 5412,
+      "dry": {
+        "year": 2025,
+        "time": 89.841,
+        "driver": "PIA"
+      },
+      "y2026": null
+    },
+    "jeddah": {
+      "officialLengthM": 6174,
+      "dry": {
+        "year": 2025,
+        "time": 87.294,
+        "driver": "VER"
+      },
+      "y2026": null
+    },
+    "albert_park": {
+      "officialLengthM": 5278,
+      "dry": {
+        "year": 2025,
+        "time": 75.096,
+        "driver": "NOR"
+      },
+      "y2026": {
+        "time": 78.518,
+        "driver": "RUS",
+        "wet": false
+      }
+    },
+    "suzuka": {
+      "officialLengthM": 5807,
+      "dry": {
+        "year": 2025,
+        "time": 86.983,
+        "driver": "VER"
+      },
+      "y2026": {
+        "time": 88.778,
+        "driver": "ANT",
+        "wet": false
+      }
+    },
+    "shanghai": {
+      "officialLengthM": 5451,
+      "dry": {
+        "year": 2025,
+        "time": 90.641,
+        "driver": "PIA"
+      },
+      "y2026": {
+        "time": 92.064,
+        "driver": "ANT",
+        "wet": false
+      }
+    },
+    "miami": {
+      "officialLengthM": 5412,
+      "dry": {
+        "year": 2025,
+        "time": 86.204,
+        "driver": "VER"
+      },
+      "y2026": {
+        "time": 87.798,
+        "driver": "ANT",
+        "wet": false
+      }
+    },
+    "imola": {
+      "officialLengthM": 4909,
+      "dry": {
+        "year": 2025,
+        "time": 74.67,
+        "driver": "PIA"
+      },
+      "y2026": null
+    },
+    "monaco": {
+      "officialLengthM": 3337,
+      "dry": {
+        "year": 2025,
+        "time": 69.954,
+        "driver": "NOR"
+      },
+      "y2026": {
+        "time": 72.051,
+        "driver": "ANT",
+        "wet": false
+      }
+    },
+    "montreal": {
+      "officialLengthM": 4361,
+      "dry": {
+        "year": 2025,
+        "time": 70.899,
+        "driver": "RUS"
+      },
+      "y2026": {
+        "time": 72.578,
+        "driver": "RUS",
+        "wet": false
+      }
+    },
+    "barcelona": {
+      "officialLengthM": 4657,
+      "dry": {
+        "year": 2025,
+        "time": 71.546,
+        "driver": "PIA"
+      },
+      "y2026": {
+        "time": 74.679,
+        "driver": "RUS",
+        "wet": false
+      }
+    },
+    "red_bull_ring": {
+      "officialLengthM": 4326,
+      "dry": {
+        "year": 2025,
+        "time": 63.971,
+        "driver": "NOR"
+      },
+      "y2026": {
+        "time": 66.113,
+        "driver": "RUS",
+        "wet": false
+      }
+    },
+    "silverstone": {
+      "officialLengthM": 5891,
+      "dry": {
+        "year": 2025,
+        "time": 84.892,
+        "driver": "VER"
+      },
+      "y2026": {
+        "time": 88.111,
+        "driver": "ANT",
+        "wet": false
+      }
+    },
+    "hungaroring": {
+      "officialLengthM": 4381,
+      "dry": {
+        "year": 2025,
+        "time": 75.372,
+        "driver": "LEC"
+      },
+      "y2026": {
+        "time": 77.207,
+        "driver": "NOR",
+        "wet": false
+      }
+    },
+    "spa": {
+      "officialLengthM": 7004,
+      "dry": {
+        "year": 2025,
+        "time": 100.562,
+        "driver": "NOR"
+      },
+      "y2026": {
+        "time": 104.361,
+        "driver": "ANT",
+        "wet": false
+      }
+    },
+    "zandvoort": {
+      "officialLengthM": 4259,
+      "dry": {
+        "year": 2025,
+        "time": 68.662,
+        "driver": "PIA"
+      },
+      "y2026": {
+        "time": 71.163,
+        "driver": "NOR",
+        "wet": false
+      }
+    },
+    "monza": {
+      "officialLengthM": 5793,
+      "dry": {
+        "year": 2025,
+        "time": 78.792,
+        "driver": "VER"
+      },
+      "y2026": {
+        "time": 81.786,
+        "driver": "GAS",
+        "wet": false
+      }
+    },
+    "baku": {
+      "officialLengthM": 6003,
+      "dry": {
+        "year": 2025,
+        "time": 101.117,
+        "driver": "VER"
+      },
+      "y2026": {
+        "time": 102.526,
+        "driver": "RUS",
+        "wet": false
+      }
+    },
+    "singapore": {
+      "officialLengthM": 4927,
+      "dry": {
+        "year": 2025,
+        "time": 89.158,
+        "driver": "RUS"
+      },
+      "y2026": {
+        "time": 91.373,
+        "driver": "VER",
+        "wet": false
+      }
+    },
+    "cota": {
+      "officialLengthM": 5513,
+      "dry": {
+        "year": 2025,
+        "time": 92.51,
+        "driver": "VER"
+      },
+      "y2026": {
+        "time": 94.035,
+        "driver": "ANT",
+        "wet": false
+      }
+    },
+    "mexico_city": {
+      "officialLengthM": 4304,
+      "dry": {
+        "year": 2025,
+        "time": 75.586,
+        "driver": "NOR"
+      },
+      "y2026": {
+        "time": 76.514,
+        "driver": "HAM",
+        "wet": false
+      }
+    },
+    "interlagos": {
+      "officialLengthM": 4309,
+      "dry": {
+        "year": 2025,
+        "time": 69.511,
+        "driver": "NOR"
+      },
+      "y2026": {
+        "time": 87.47,
+        "driver": "NOR",
+        "wet": true
+      }
+    },
+    "las_vegas": {
+      "officialLengthM": 6201,
+      "dry": {
+        "year": 2024,
+        "time": 92.312,
+        "driver": "RUS"
+      },
+      "y2026": {
+        "time": 93.893,
+        "driver": "ANT",
+        "wet": false
+      }
+    },
+    "lusail": {
+      "officialLengthM": 5419,
+      "dry": {
+        "year": 2025,
+        "time": 79.387,
+        "driver": "PIA"
+      },
+      "y2026": {
+        "time": 81.695,
+        "driver": "RUS",
+        "wet": false
+      }
+    },
+    "yas_marina": {
+      "officialLengthM": 5281,
+      "dry": {
+        "year": 2025,
+        "time": 82.207,
+        "driver": "VER"
+      },
+      "y2026": {
+        "time": 83.956,
+        "driver": "HAD",
+        "wet": false
+      }
+    }
+  }
+}

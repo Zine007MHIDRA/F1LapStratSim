@@ -12,6 +12,7 @@ import F1IntroSplash from '../components/F1IntroSplash';
 import { getCircuit } from '../data/circuits';
 import { resolveLiveOrUpcomingWeekend } from '../engine/calendarEngine';
 import { car2025, car2026 } from '../engine/carModel';
+import { COMPOUNDS, gripMultiplier } from '../engine/tyreModel';
 import { simulateLap } from '../engine/lapSim';
 
 export default function Home() {
@@ -45,11 +46,15 @@ export default function Home() {
 
   // Default simulation for standalone telemetry tab (memoized to prevent re-simulating on tab switches)
   const baseCar = useMemo(() => {
-    return era === '2025' ? car2025(circuit.name, 'qualifying') : car2026(circuit.name, 'qualifying');
-  }, [circuit.name, era]);
+    return era === '2025' ? car2025(circuit, 'qualifying') : car2026(circuit, 'qualifying');
+  }, [circuit, era]);
 
   const simulation = useMemo(() => {
-    return simulateLap(circuit, baseCar, { step: 3.0 });
+    // Same fresh-soft qualifying lap the simulator tab opens with
+    return simulateLap(circuit, baseCar, {
+      step: 3.0,
+      gripMultiplier: gripMultiplier(COMPOUNDS.soft, 1, circuit.tyreStress || 1.0),
+    });
   }, [circuit, baseCar]);
 
   // Only show the pit-wall application after user presses Enter or dismisses the intro
@@ -105,7 +110,7 @@ export default function Home() {
         )}
 
         {activeTab === 'strategy' && (
-          <StrategyOptimizerView circuit={circuit} />
+          <StrategyOptimizerView circuit={circuit} era={era} />
         )}
 
         {activeTab === 'circuit' && (
@@ -126,7 +131,7 @@ export default function Home() {
           <span className="font-mono text-[10px] tabular">100Hz CAN-BUS LINK</span>
         </div>
         <div className="hidden sm:flex items-center gap-3 text-[#64748B] text-[11px]">
-          <span>FastF1 Ingested Benchmarks</span>
+          <span>Official Poles · OpenF1 Telemetry</span>
           <span>•</span>
           <span>Pirelli Tyre Model</span>
           <span>•</span>
